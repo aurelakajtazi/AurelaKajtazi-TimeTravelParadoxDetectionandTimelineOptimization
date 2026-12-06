@@ -1,0 +1,9 @@
+Scenario,BnB Cost,UCS Cost,Costs Match,BnB Valid,UCS Valid,Search Certified,Test Passed
+valid_chain,0.0,0.0,True,True,True,True,True
+valid_time_travel,0.0,0.0,True,True,True,True,True
+simple_paradox,3.0,3.0,True,True,True,True,True
+two_paradoxes,4.0,4.0,True,True,True,True,True
+invalid_chronology,2.0,2.0,True,True,True,True,True
+grandfather_paradox,3.0,3.0,True,True,True,True,True
+overlapping_paradoxes,1.0,1.0,True,True,True,True,True
+multiple_simultaneous_paradoxes,8.0,8.0,True,True,True,True,True

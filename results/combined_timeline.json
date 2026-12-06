@@ -1,0 +1,276 @@
+{
+    "name": "multiple_simultaneous_paradoxes",
+    "events": [
+        {
+            "id": "CY_A",
+            "timestamp": 1900,
+            "location": "Historical site",
+            "entities": [
+                "Ancestor"
+            ],
+            "description": "Ancestor action begins",
+            "importance": 10,
+            "remove_cost": 10.0,
+            "modify_cost": 12.0,
+            "delay_cost": 13.0,
+            "removable": true
+        },
+        {
+            "id": "CY_B",
+            "timestamp": 1920,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Family event",
+            "importance": 5,
+            "remove_cost": 5.0,
+            "modify_cost": 7.0,
+            "delay_cost": 8.0,
+            "removable": true
+        },
+        {
+            "id": "CY_C",
+            "timestamp": 1950,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Technology developed",
+            "importance": 7,
+            "remove_cost": 7.0,
+            "modify_cost": 9.0,
+            "delay_cost": 10.0,
+            "removable": true
+        },
+        {
+            "id": "CY_D",
+            "timestamp": 2000,
+            "location": "Historical site",
+            "entities": [
+                "Traveler"
+            ],
+            "description": "Departure and intervention",
+            "importance": 11,
+            "remove_cost": 11.0,
+            "modify_cost": 13.0,
+            "delay_cost": 14.0,
+            "removable": true
+        },
+        {
+            "id": "CH_A",
+            "timestamp": 1900,
+            "location": "Historical site",
+            "entities": [],
+            "description": "First event",
+            "importance": 8,
+            "remove_cost": 8.0,
+            "modify_cost": 10.0,
+            "delay_cost": 11.0,
+            "removable": true
+        },
+        {
+            "id": "CH_B",
+            "timestamp": 1950,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Second event",
+            "importance": 8,
+            "remove_cost": 8.0,
+            "modify_cost": 10.0,
+            "delay_cost": 11.0,
+            "removable": true
+        },
+        {
+            "id": "CH_C",
+            "timestamp": 2000,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Third event",
+            "importance": 8,
+            "remove_cost": 8.0,
+            "modify_cost": 10.0,
+            "delay_cost": 11.0,
+            "removable": true
+        },
+        {
+            "id": "LG_A",
+            "timestamp": 1900,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Ancestor survives",
+            "importance": 10,
+            "remove_cost": 10.0,
+            "modify_cost": 12.0,
+            "delay_cost": 13.0,
+            "removable": true
+        },
+        {
+            "id": "LG_B",
+            "timestamp": 1930,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Parent is born",
+            "importance": 10,
+            "remove_cost": 10.0,
+            "modify_cost": 12.0,
+            "delay_cost": 13.0,
+            "removable": true
+        },
+        {
+            "id": "LG_C",
+            "timestamp": 2000,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Traveler is born",
+            "importance": 10,
+            "remove_cost": 10.0,
+            "modify_cost": 12.0,
+            "delay_cost": 13.0,
+            "removable": true
+        },
+        {
+            "id": "LG_D",
+            "timestamp": 2050,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Traveler departs",
+            "importance": 10,
+            "remove_cost": 10.0,
+            "modify_cost": 12.0,
+            "delay_cost": 13.0,
+            "removable": true
+        },
+        {
+            "id": "LG_E",
+            "timestamp": 1905,
+            "location": "Historical site",
+            "entities": [],
+            "description": "Traveler prevents ancestor survival",
+            "importance": 3,
+            "remove_cost": 3.0,
+            "modify_cost": 5.0,
+            "delay_cost": 6.0,
+            "removable": true
+        }
+    ],
+    "dependencies": [
+        {
+            "source": "CY_A",
+            "target": "CY_B",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "CY_B",
+            "target": "CY_C",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "CY_C",
+            "target": "CY_D",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "CY_D",
+            "target": "CY_A",
+            "kind": "time_travel_causal",
+            "reason": "Travel back changes A, creating causal feedback",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 3.0
+        },
+        {
+            "source": "CH_A",
+            "target": "CH_C",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "CH_C",
+            "target": "CH_B",
+            "kind": "causal",
+            "reason": "Unjustified backward causal arrow",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 2.0
+        },
+        {
+            "source": "LG_A",
+            "target": "LG_B",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "LG_B",
+            "target": "LG_C",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "LG_C",
+            "target": "LG_D",
+            "kind": "causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 5.0
+        },
+        {
+            "source": "LG_D",
+            "target": "LG_E",
+            "kind": "time_travel_causal",
+            "reason": "Causal dependency",
+            "active": true,
+            "can_disable": true,
+            "disable_cost": 3.0
+        }
+    ],
+    "time_travel_operations": [
+        {
+            "id": "CY_TT1",
+            "depart": "CY_D",
+            "arrive": "CY_A",
+            "entity": "Traveler",
+            "year_depart": 2000,
+            "year_arrive": 1900,
+            "action": "change_past",
+            "block_cost": 3
+        },
+        {
+            "id": "LG_TT1",
+            "depart": "LG_D",
+            "arrive": "LG_E",
+            "entity": "Traveler",
+            "year_depart": 2050,
+            "year_arrive": 1905,
+            "action": "prevent_ancestor",
+            "block_cost": 3
+        }
+    ],
+    "constraints": [
+        {
+            "type": "excludes",
+            "if_active": "LG_E",
+            "excludes": "LG_A",
+            "description": "E forbids A, yet A is required for D."
+        }
+    ],
+    "max_candidate_timelines": 5000
+}

@@ -1,0 +1,7 @@
+Scenario,Algorithm,Repair Cost,Time (ms),Peak Memory (KiB),Expanded States,Pruned States,Observed Pruning (%),Optimality Proven
+simple_paradox,Greedy,3.0,0.7092,10.25,,,,False
+simple_paradox,Branch and Bound,3.0,0.8886,16.37,0.0,1.0,100.0,True
+two_paradoxes,Greedy,4.0,0.696,11.94,,,,False
+two_paradoxes,Branch and Bound,4.0,2.2749,43.67,1.0,6.0,85.71,True
+greedy_nonoptimal_example,Greedy,4.0,0.6846,10.66,,,,False
+greedy_nonoptimal_example,Branch and Bound,3.0,2.0652,42.9,1.0,5.0,83.33,True

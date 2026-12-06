@@ -1,0 +1,91 @@
+{
+    "scenario": {
+        "name": "greedy_nonoptimal_example",
+        "events": [
+            {
+                "id": "A",
+                "timestamp": 1900,
+                "remove_cost": 3.0,
+                "removable": true
+            },
+            {
+                "id": "B",
+                "timestamp": 1920,
+                "remove_cost": 2.0,
+                "removable": true
+            },
+            {
+                "id": "C",
+                "timestamp": 1940,
+                "remove_cost": 10.0,
+                "removable": true
+            },
+            {
+                "id": "D",
+                "timestamp": 1925,
+                "remove_cost": 2.0,
+                "removable": true
+            },
+            {
+                "id": "E",
+                "timestamp": 1950,
+                "remove_cost": 10.0,
+                "removable": true
+            }
+        ],
+        "dependencies": [
+            {
+                "source": "A",
+                "target": "B",
+                "kind": "causal",
+                "active": true,
+                "can_disable": true,
+                "disable_cost": 10.0
+            },
+            {
+                "source": "B",
+                "target": "C",
+                "kind": "causal",
+                "active": true,
+                "can_disable": true,
+                "disable_cost": 10.0
+            },
+            {
+                "source": "C",
+                "target": "A",
+                "kind": "time_travel_causal",
+                "active": true,
+                "can_disable": true,
+                "disable_cost": 10.0
+            },
+            {
+                "source": "A",
+                "target": "D",
+                "kind": "causal",
+                "active": true,
+                "can_disable": true,
+                "disable_cost": 10.0
+            },
+            {
+                "source": "D",
+                "target": "E",
+                "kind": "causal",
+                "active": true,
+                "can_disable": true,
+                "disable_cost": 10.0
+            },
+            {
+                "source": "E",
+                "target": "A",
+                "kind": "time_travel_causal",
+                "active": true,
+                "can_disable": true,
+                "disable_cost": 10.0
+            }
+        ]
+    },
+    "greedy_cost": 4.0,
+    "optimal_cost": 3.0,
+    "optimality_gap_percent": 33.33333333333333,
+    "optimality_proven": true
+}

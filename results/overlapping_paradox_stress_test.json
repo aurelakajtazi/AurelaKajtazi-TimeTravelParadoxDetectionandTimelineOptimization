@@ -1,0 +1,7 @@
+{
+    "scenario": "overlapping_paradoxes_stress_test",
+    "known_valid_cost": 1.0,
+    "bnb_reported_cost": 5.0,
+    "bnb_reported_optimality": true,
+    "matches_known_minimum": false
+}

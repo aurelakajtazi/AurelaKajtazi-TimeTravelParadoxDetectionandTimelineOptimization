@@ -1,0 +1,3 @@
+Rule,agree,BnB repair rejected (C0 rule),model cheaper than BnB,both infeasible
+blocking cannot erase non-removable events,284,11,0,5
+blocking may erase non-removable events,295,0,0,5

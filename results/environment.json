@@ -1,0 +1,105 @@
+{
+    "run_started_utc": "2026-12-06T18:28:03.185701+00:00",
+    "total_minutes": 39.2,
+    "random_seed": 42,
+    "python": "3.13.18",
+    "packages": {
+        "numpy": "2.1.3",
+        "scipy": "1.16.3",
+        "networkx": "3.7",
+        "pandas": "2.3.3",
+        "matplotlib": "3.10.0"
+    },
+    "checkpoints": [
+        {
+            "Checkpoint": 1,
+            "File": "checkpoint_01_dfs.json",
+            "Stage": "",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 2,
+            "File": "checkpoint_02_progress.json",
+            "Stage": "",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 3,
+            "File": "checkpoint_03_optimization.json",
+            "Stage": "",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 4,
+            "File": "checkpoint_04_validation.json",
+            "Stage": "Algorithm Validation and Optimization Analysis",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 5,
+            "File": "checkpoint_05_independent_verification.json",
+            "Stage": "",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 6,
+            "File": "checkpoint_06_strict_optimization.json",
+            "Stage": "Strict Optimization and Causal Integrity",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 7,
+            "File": "checkpoint_07_optimality_bounds.json",
+            "Stage": "Optimality Bounds and Gap Analysis",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 9,
+            "File": "checkpoint_09_hard_benchmark.json",
+            "Stage": "Hard benchmark suite: Greedy vs Branch and Bound vs ILP",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 10,
+            "File": "checkpoint_10_ilp_v2.json",
+            "Stage": "ILP v2: SCC decomposition + LP cutting planes + redundancy removal",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 11,
+            "File": "checkpoint_11_declarative_model.json",
+            "Stage": "Declarative model + shared validator",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 12,
+            "File": "checkpoint_12_strict_ilp.json",
+            "Stage": "Exact ILP for the full strict model",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 13,
+            "File": "checkpoint_13_ilp_v3.json",
+            "Stage": "ILP v3: dominance reductions, integer bounds, cutoff, bound tracking",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 14,
+            "File": "checkpoint_14_alternatives.json",
+            "Stage": "Paradox report, k best alternative timelines (exact), branching",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 15,
+            "File": "checkpoint_15_scalable_detection.json",
+            "Stage": "Linear-time paradox detection on very large timelines, complexity tabl",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 16,
+            "File": "checkpoint_16_final_evaluation.json",
+            "Stage": "Final evaluation: detection accuracy and the complete results table",
+            "Produced by this run": true
+        }
+    ]
+}

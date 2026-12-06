@@ -1,0 +1,8 @@
+Task,Time,Memory,Measured exponent b,Exact?
+Causal loops (iterative Tarjan SCC),O(n + m),O(n),0.95,yes
+Is the timeline loop-free? (Kahn),O(n + m),O(n),0.86,yes
+Chronology violations,O(m),O(n),too fast to measure,yes
+Responsible dependency of every loop,O(m log m),O(m),,yes
+Full detection (all of the above),O(n + m log m),O(n + m),0.99,yes
+Minimum-cost repair (ILP v3),exponential worst case (NP-hard),O(rows x vars),,proven optimum or certified gap
+k best alternative timelines,k ILP solves,O(rows x vars),,"proven, in cost order"

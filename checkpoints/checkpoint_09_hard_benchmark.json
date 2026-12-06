@@ -1,0 +1,30 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 9,
+    "stage": "Hard benchmark suite: Greedy vs Branch and Bound vs ILP",
+    "created_at": "2026-12-06T18:55:20.856934+00:00",
+    "instances": 24,
+    "settings": {
+        "sizes": [
+            25,
+            50,
+            100,
+            200
+        ],
+        "densities": [
+            2.0,
+            3.0
+        ],
+        "seeds": [
+            1,
+            2,
+            3
+        ],
+        "bnb_max_states": 1000,
+        "ilp_time_limit_s": 60.0
+    },
+    "ilp_proven_optimal": 22,
+    "bnb_proven_optimal": 3,
+    "ilp_max_certified_gap_percent": 9.895833333333243,
+    "bnb_max_certified_gap_percent": 95.25
+}

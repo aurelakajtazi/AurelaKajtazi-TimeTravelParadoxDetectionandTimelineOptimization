@@ -1,0 +1,10 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 12,
+    "stage": "Exact ILP for the full strict model",
+    "created_at": "2026-12-06T19:02:17.355048+00:00",
+    "verification": "8 reference scenarios + 2 x 400 random instances equal to exhaustive search",
+    "instances": 12,
+    "ilp_proven_optimal": 12,
+    "ilp_max_gap_percent": 0.0
+}

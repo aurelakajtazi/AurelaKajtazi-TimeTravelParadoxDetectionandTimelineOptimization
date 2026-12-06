@@ -1,0 +1,23 @@
+[
+    {
+        "scenario": "invalid_chronology",
+        "best_repair": {
+            "operation": "disable_dependency",
+            "target": [
+                "C",
+                "B"
+            ],
+            "cost": 2.0
+        },
+        "valid_candidates": 2
+    },
+    {
+        "scenario": "grandfather_logical_paradox",
+        "best_repair": {
+            "operation": "block_time_travel",
+            "target": "TT1",
+            "cost": 3.0
+        },
+        "valid_candidates": 3
+    }
+]

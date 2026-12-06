@@ -1,0 +1,4 @@
+Algorithm,Instances,Proven_Optimal,Mean_Certified_Gap_pct,Max_Certified_Gap_pct,Mean_Time_s
+Branch and Bound,24,3,66.15,95.25,58.629
+Greedy,24,0,76.847,95.343,0.009
+ILP (lazy cycles),24,22,0.545,9.896,7.842

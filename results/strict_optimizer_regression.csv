@@ -1,0 +1,8 @@
+Scenario,BnB Cost,Brute Force Cost,Valid Repair,Optimality Match,Combinations Checked,Result
+mandatory_cycle,3.0,3.0,True,True,32,PASSED
+mandatory_chain,0.0,0.0,True,True,8,PASSED
+simple_paradox,3.0,3.0,True,True,512,PASSED
+two_paradoxes,4.0,4.0,True,True,4096,PASSED
+invalid_chronology,2.0,2.0,True,True,64,PASSED
+grandfather_paradox,3.0,3.0,True,True,2048,PASSED
+overlapping_paradoxes,1.0,1.0,True,True,4096,PASSED

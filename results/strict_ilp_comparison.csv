@@ -1,0 +1,13 @@
+Instance,Events,Dependencies,ILP UB,ILP LB,ILP Gap (%),ILP Proven,ILP Time (s),ILP Rounds,Peak Memory (KiB),BnB Cost,BnB Accepted by Judge,BnB Note,BnB vs ILP optimum (%),BnB Time (s)
+strict_n25_d2_s1,25,50,49.0,49.0,0.0,True,0.05,2,145.0,65.0,True,,16.9,1.2
+strict_n25_d3_s1,25,75,80.0,80.0,0.0,True,0.04,1,152.3,155.0,True,,45.2,2.4
+strict_n50_d2_s1,50,100,119.0,119.0,0.0,True,0.11,2,288.3,183.0,True,,35.0,4.9
+strict_n50_d3_s1,50,150,123.0,123.0,0.0,True,0.2,3,357.2,224.0,True,,43.8,7.4
+strict_n100_d2_s1,100,200,229.0,229.0,0.0,True,0.2,2,577.3,312.0,False,C0: blocking TT1 would erase non-removable event E7,,18.0
+strict_n100_d3_s1,100,300,290.0,290.0,0.0,True,0.26,2,647.4,526.0,True,,42.0,64.6
+strict_n200_d2_s1,200,400,418.0,418.0,0.0,True,0.57,2,1201.1,,,skipped (too slow),,
+strict_n200_d3_s1,200,600,590.0,590.0,0.0,True,7.52,9,1762.6,,,skipped (too slow),,
+strict_n300_d2_s1,300,600,638.0,638.0,0.0,True,0.96,3,1738.9,,,skipped (too slow),,
+strict_n300_d3_s1,300,900,829.0,829.0,0.0,True,19.5,12,2710.6,,,skipped (too slow),,
+strict_n500_d2_s1,500,1000,1016.0,1016.0,0.0,True,1.92,3,2897.2,,,skipped (too slow),,
+strict_n500_d3_s1,500,1500,1285.0,1285.0,0.0,True,40.71,11,4136.9,,,skipped (too slow),,

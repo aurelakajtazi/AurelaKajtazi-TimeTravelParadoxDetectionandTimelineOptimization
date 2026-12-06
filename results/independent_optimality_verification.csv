@@ -1,0 +1,4 @@
+Scenario,Greedy Cost,BnB Cost,Brute Force Cost,Combinations Checked,Valid Combinations,Brute Force Time (ms),Verification
+simple_paradox,3.0,3.0,3.0,256,255,5.9641,PASSED
+two_paradoxes,4.0,4.0,4.0,4096,3969,121.9334,PASSED
+greedy_nonoptimal,4.0,3.0,3.0,2048,1985,56.0606,PASSED

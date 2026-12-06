@@ -1,0 +1,4 @@
+Paradox type,Planted,Detected correctly (TP),False alarms (FP),Missed (FN),Precision,Recall,F1
+Causal loop (responsible dependency must match),1541,1541,0,0,1.0,1.0,1.0
+Chronology violation,998,998,0,0,1.0,1.0,1.0
+Logical contradiction,981,981,0,0,1.0,1.0,1.0

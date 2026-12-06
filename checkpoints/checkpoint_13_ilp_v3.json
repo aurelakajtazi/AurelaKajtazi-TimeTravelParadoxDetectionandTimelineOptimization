@@ -1,0 +1,43 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 13,
+    "stage": "ILP v3: dominance reductions, integer bounds, cutoff, bound tracking",
+    "created_at": "2026-12-06T19:05:35.321180+00:00",
+    "exactness_check": "300 tiny instances equal to exhaustive search",
+    "hardest": [
+        {
+            "Instance": "hard_n300_d3_s1",
+            "Events": 300,
+            "Dependencies": 900,
+            "v2 UB": 237.0,
+            "v2 LB": 234.0,
+            "v2 Gap (%)": 1.27,
+            "v3 UB": 235.0,
+            "v3 LB": 235.0,
+            "v3 Gap (%)": 0.0,
+            "v3 Proven": true,
+            "v3 Time (s)": 90.3,
+            "Candidate timelines examined": 7,
+            "HiGHS B&B nodes": 237,
+            "Variables fixed by reductions (%)": 32.0,
+            "Search space after reductions": "2^816 (about 10^245)"
+        },
+        {
+            "Instance": "hard_n500_d3_s1",
+            "Events": 500,
+            "Dependencies": 1500,
+            "v2 UB": 413.0,
+            "v2 LB": 358.0,
+            "v2 Gap (%)": 13.32,
+            "v3 UB": 396.0,
+            "v3 LB": 355,
+            "v3 Gap (%)": 10.35,
+            "v3 Proven": false,
+            "v3 Time (s)": 90.8,
+            "Candidate timelines examined": 7,
+            "HiGHS B&B nodes": 107,
+            "Variables fixed by reductions (%)": 33.9,
+            "Search space after reductions": "2^1322 (about 10^397)"
+        }
+    ]
+}

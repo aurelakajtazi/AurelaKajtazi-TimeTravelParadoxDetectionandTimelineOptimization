@@ -1,0 +1,35 @@
+{
+    "scenario": "multiple_simultaneous_paradoxes",
+    "events": 12,
+    "dependencies": 10,
+    "feasible": true,
+    "best_cost": 8.0,
+    "optimal_proven": true,
+    "changes": [
+        {
+            "operation": "disable_dependency",
+            "target": [
+                "CY_D",
+                "CY_A"
+            ],
+            "cost": 3.0
+        },
+        {
+            "operation": "disable_dependency",
+            "target": [
+                "CH_C",
+                "CH_B"
+            ],
+            "cost": 2.0
+        },
+        {
+            "operation": "block_time_travel",
+            "target": "LG_TT1",
+            "cost": 3.0
+        }
+    ],
+    "expanded_states": 7,
+    "pruned_states": 39,
+    "candidates_explored": 46,
+    "execution_time": 0.012111377999985962
+}

@@ -1,0 +1,11 @@
+{
+    "scenario": "two_paradoxes",
+    "greedy_cost": 4.0,
+    "branch_and_bound_cost": 4.0,
+    "optimality_proven": true,
+    "optimality_gap_percent": 0.0,
+    "greedy_valid": true,
+    "branch_and_bound_valid": true,
+    "expanded_states": 1,
+    "pruned_states": 6
+}

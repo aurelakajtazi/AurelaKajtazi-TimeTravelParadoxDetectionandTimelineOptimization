@@ -1,0 +1,42 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 10,
+    "stage": "ILP v2: SCC decomposition + LP cutting planes + redundancy removal",
+    "created_at": "2026-12-06T18:59:15.678068+00:00",
+    "suite_instances": 24,
+    "v1_proven_optimal": 22,
+    "v2_proven_optimal": 24,
+    "v2_max_gap_percent": 0.0,
+    "frontier": [
+        {
+            "Instance": "hard_n300_d3_s1",
+            "Events": 300,
+            "Dependencies": 900,
+            "UB": 237.0,
+            "LB": 234.0,
+            "Certified Gap (%)": 1.27,
+            "Optimality Proven": false,
+            "Time (s)": 90.6
+        },
+        {
+            "Instance": "hard_n500_d2_s1",
+            "Events": 500,
+            "Dependencies": 1000,
+            "UB": 118.0,
+            "LB": 118.0,
+            "Certified Gap (%)": 0.0,
+            "Optimality Proven": true,
+            "Time (s)": 9.8
+        },
+        {
+            "Instance": "hard_n500_d3_s1",
+            "Events": 500,
+            "Dependencies": 1500,
+            "UB": 413.0,
+            "LB": 358.0,
+            "Certified Gap (%)": 13.32,
+            "Optimality Proven": false,
+            "Time (s)": 92.6
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "project": "Time Travel Paradox Detection",
+    "algorithm": "DFS",
+    "scenario": "simple_paradox",
+    "events_analyzed": 4,
+    "dependencies_analyzed": 4,
+    "timeline_consistent": false,
+    "paradox_detected": true,
+    "detected_cycle": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "A"
+    ],
+    "events_involved": [
+        "A",
+        "B",
+        "C",
+        "D"
+    ],
+    "timestamp": "2026-12-06T18:28:05.024191+00:00"
+}

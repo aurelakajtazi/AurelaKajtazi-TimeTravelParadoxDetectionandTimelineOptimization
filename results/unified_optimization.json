@@ -1,0 +1,32 @@
+[
+    {
+        "scenario": "simple_paradox",
+        "feasible": true,
+        "best_cost": 3.0,
+        "optimal_proven": true,
+        "expanded_states": 1,
+        "pruned_states": 7,
+        "candidates_explored": 8,
+        "execution_time": 0.0012771890000067287
+    },
+    {
+        "scenario": "invalid_chronology",
+        "feasible": true,
+        "best_cost": 2.0,
+        "optimal_proven": true,
+        "expanded_states": 1,
+        "pruned_states": 3,
+        "candidates_explored": 4,
+        "execution_time": 0.0007761200000118151
+    },
+    {
+        "scenario": "grandfather_logical_paradox",
+        "feasible": true,
+        "best_cost": 3.0,
+        "optimal_proven": true,
+        "expanded_states": 1,
+        "pruned_states": 2,
+        "candidates_explored": 3,
+        "execution_time": 0.0020020300000282987
+    }
+]

@@ -1,0 +1,9 @@
+Timeline,Consistent,Causal loops,Chronology violations,Logical contradictions,Responsible dependencies
+01_valid_chain,True,0,0,0,
+02_valid_time_travel,True,0,0,0,
+03_simple_paradox,False,1,0,0,D->A
+04_two_paradoxes,False,2,0,0,C->A; F->D
+05_invalid_chronology,False,0,1,0,
+06_synthetic_dag_50,True,0,0,0,
+07_synthetic_cycle_100,False,1,0,0,E099->E010
+08_grandfather_logical_future,False,0,0,1,

@@ -1,0 +1,8 @@
+Scenario,Strict BnB cost,Judge accepts BnB repair,Model optimum (exhaustive),Decisions,Subsets checked
+mandatory_cycle,3.0,True,3.0,5,5
+mandatory_chain,0.0,True,0.0,3,1
+simple_paradox,3.0,True,3.0,13,4
+two_paradoxes,4.0,True,4.0,18,28
+invalid_chronology,2.0,True,2.0,8,5
+grandfather_paradox,3.0,True,3.0,16,3
+overlapping_paradoxes,1.0,True,1.0,16,9

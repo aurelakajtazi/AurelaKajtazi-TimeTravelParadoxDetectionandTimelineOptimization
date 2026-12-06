@@ -1,0 +1,96 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 16,
+    "stage": "Final evaluation: detection accuracy and the complete results table",
+    "created_at": "2026-12-06T19:07:16.233119+00:00",
+    "detection_accuracy": [
+        {
+            "Paradox type": "Causal loop (responsible dependency must match)",
+            "Planted": 1541,
+            "Detected correctly (TP)": 1541,
+            "False alarms (FP)": 0,
+            "Missed (FN)": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1": 1.0
+        },
+        {
+            "Paradox type": "Chronology violation",
+            "Planted": 998,
+            "Detected correctly (TP)": 998,
+            "False alarms (FP)": 0,
+            "Missed (FN)": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1": 1.0
+        },
+        {
+            "Paradox type": "Logical contradiction",
+            "Planted": 981,
+            "Detected correctly (TP)": 981,
+            "False alarms (FP)": 0,
+            "Missed (FN)": 0,
+            "Precision": 1.0,
+            "Recall": 1.0,
+            "F1": 1.0
+        }
+    ],
+    "consistency_accuracy_percent": 100.0,
+    "final_table": [
+        {
+            "Assignment output": "Is the timeline consistent? Which paradoxes, which events, which dependency is responsible?",
+            "Where in the notebook": "Section 14 (Step 7)",
+            "Measured result": "8 dataset timelines checked: 3 consistent, 5 with paradoxes. Responsible dependencies: 03: D->A; 04: C->A; F->D; 07: E099->E010"
+        },
+        {
+            "Assignment output": "Paradoxes correctly detected",
+            "Where in the notebook": "Section 16 (Step 9) and Section 15 (Step 8)",
+            "Measured result": "1000 planted timelines: F1 = 1.000, 1.000, 1.000 (loops, chronology, logical); 0 false alarms on valid time travels. Large timelines: all planted loops and chronology errors found at every size up to 1,000,010 events"
+        },
+        {
+            "Assignment output": "Repaired timeline and its minimum cost",
+            "Where in the notebook": "Sections 8, 10, 12 (Steps 1, 3, 5)",
+            "Measured result": "Cycle model: 24/24 benchmark instances proven optimal. Strict model (remove, erase, disable, delay, modify, block): 12/12 proven optimal; small instances equal to exhaustive search"
+        },
+        {
+            "Assignment output": "How far is our solution from the optimum? (upper bound, lower bound, certified gap)",
+            "Where in the notebook": "Sections 10 and 13 (Steps 3 and 6)",
+            "Measured result": "Benchmark suite (25-200 events): 24/24 proven optimal, largest gap 0.00%. Hardest instances (about 91 s each, best bounds of ILP v2 and v3): hard_n300_d3_s1: UB 235, LB 235, gap 0.00%; hard_n500_d3_s1: UB 396, LB 358, gap 9.60%. The true optimum is always between LB and UB"
+        },
+        {
+            "Assignment output": "Alternative timelines explored (with a maximum number as input)",
+            "Where in the notebook": "Section 14 (Step 7)",
+            "Measured result": "MAX_ALTERNATIVE_TIMELINES = 5; hard_n25_d3_s1: costs 49, 50, 50, 50, 51 (all proven: True); hard_n50_d3_s1: costs 64, 64, 65, 65, 65 (all proven: True); hard_n100_d3_s1: costs 99, 99, 100, 100, 100 (all proven: True)"
+        },
+        {
+            "Assignment output": "Candidate timelines explored",
+            "Where in the notebook": "Sections 13 and 14 (Steps 6 and 7)",
+            "Measured result": "hard_n25_d3_s1: 8 candidates out of 10^27; hard_n50_d3_s1: 11 candidates out of 10^49; hard_n100_d3_s1: 15 candidates out of 10^101; hard_n500_d3_s1: 7 candidate timelines, 107 branch-and-bound nodes"
+        },
+        {
+            "Assignment output": "Pruning percentage",
+            "Where in the notebook": "Sections 13 and 14 (Steps 6 and 7)",
+            "Measured result": "Dominance reductions fix 33.9% of the decisions before search (hard_n500_d3_s1); the ILP examines at most 15 candidates out of 10^27 to 10^101 possible timelines (more than 99.99% pruned)"
+        },
+        {
+            "Assignment output": "Execution time and memory",
+            "Where in the notebook": "Sections 13 and 15 (Steps 6 and 8)",
+            "Measured result": "Detection on 1,000,010 events / 2,921,163 dependencies: 1.366 s, 340.4 MiB peak. Optimal repair: hard_n300_d3_s1: 90.3 s, hard_n500_d3_s1: 90.8 s"
+        },
+        {
+            "Assignment output": "Scalability and very large graphs",
+            "Where in the notebook": "Section 15 (Step 8)",
+            "Measured result": "Linear time: measured exponent 0.99 (1.0 = linear) from 1,000 to 1,000,010 events"
+        },
+        {
+            "Assignment output": "Several simultaneous time travels and branching (alternative timeline)",
+            "Where in the notebook": "Section 14 (Step 7)",
+            "Measured result": "3 time travels at once, 3 paradoxes; best repair cost 7 (proven); 2 branch timelines created; main timeline + branches have no loop"
+        },
+        {
+            "Assignment output": "Algorithm complexity",
+            "Where in the notebook": "Section 15 (Step 8)",
+            "Measured result": "Detection O(n + m log m); minimum-cost repair is NP-hard (exponential worst case), solved exactly by ILP with lazy cycle constraints and certified bounds"
+        }
+    ]
+}

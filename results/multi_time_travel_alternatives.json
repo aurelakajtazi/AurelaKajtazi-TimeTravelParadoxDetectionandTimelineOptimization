@@ -1,0 +1,289 @@
+{
+  "report": {
+    "name": "three_simultaneous_time_travels",
+    "consistent": false,
+    "causal_paradoxes": [
+      {
+        "type": "causal loop",
+        "events_involved": [
+          "S1_A",
+          "S1_B",
+          "S1_C",
+          "S1_D"
+        ],
+        "witness_loop": [
+          "S1_A",
+          "S1_B",
+          "S1_C",
+          "S1_D",
+          "S1_A"
+        ],
+        "responsible_dependency": [
+          "S1_D",
+          "S1_A"
+        ],
+        "responsible_kind": "time_travel_causal",
+        "years": [
+          2000,
+          1900
+        ],
+        "time_travel_operation": "S1_TT1",
+        "backward_dependencies_in_loop": 1
+      },
+      {
+        "type": "causal loop",
+        "events_involved": [
+          "S2_A",
+          "S2_B",
+          "S2_C"
+        ],
+        "witness_loop": [
+          "S2_A",
+          "S2_B",
+          "S2_C",
+          "S2_A"
+        ],
+        "responsible_dependency": [
+          "S2_C",
+          "S2_A"
+        ],
+        "responsible_kind": "time_travel_causal",
+        "years": [
+          1920,
+          1900
+        ],
+        "time_travel_operation": null,
+        "backward_dependencies_in_loop": 1
+      },
+      {
+        "type": "causal loop",
+        "events_involved": [
+          "S2_D",
+          "S2_E",
+          "S2_F"
+        ],
+        "witness_loop": [
+          "S2_D",
+          "S2_E",
+          "S2_F",
+          "S2_D"
+        ],
+        "responsible_dependency": [
+          "S2_F",
+          "S2_D"
+        ],
+        "responsible_kind": "time_travel_causal",
+        "years": [
+          1970,
+          1950
+        ],
+        "time_travel_operation": null,
+        "backward_dependencies_in_loop": 1
+      }
+    ],
+    "chronology_violations": [],
+    "logical_contradictions": [],
+    "time_travels": 3
+  },
+  "alternatives": {
+    "name": "three_simultaneous_time_travels",
+    "requested_k": 5,
+    "alternatives": [
+      {
+        "rank": 1,
+        "cost": 7.0,
+        "changes": [
+          [
+            "disable_dependency",
+            [
+              "S1_D",
+              "S1_A"
+            ]
+          ],
+          [
+            "disable_dependency",
+            [
+              "S2_F",
+              "S2_D"
+            ]
+          ],
+          [
+            "remove_event",
+            "S2_B"
+          ]
+        ],
+        "proven": true,
+        "consistent": true
+      },
+      {
+        "rank": 2,
+        "cost": 8.0,
+        "changes": [
+          [
+            "disable_dependency",
+            [
+              "S1_D",
+              "S1_A"
+            ]
+          ],
+          [
+            "remove_event",
+            "S2_B"
+          ],
+          [
+            "remove_event",
+            "S2_E"
+          ]
+        ],
+        "proven": true,
+        "consistent": true
+      },
+      {
+        "rank": 3,
+        "cost": 9.0,
+        "changes": [
+          [
+            "disable_dependency",
+            [
+              "S1_D",
+              "S1_A"
+            ]
+          ],
+          [
+            "disable_dependency",
+            [
+              "S2_C",
+              "S2_A"
+            ]
+          ],
+          [
+            "disable_dependency",
+            [
+              "S2_F",
+              "S2_D"
+            ]
+          ]
+        ],
+        "proven": true,
+        "consistent": true
+      },
+      {
+        "rank": 4,
+        "cost": 9.0,
+        "changes": [
+          [
+            "disable_dependency",
+            [
+              "S1_C",
+              "S1_D"
+            ]
+          ],
+          [
+            "disable_dependency",
+            [
+              "S2_F",
+              "S2_D"
+            ]
+          ],
+          [
+            "remove_event",
+            "S2_B"
+          ]
+        ],
+        "proven": true,
+        "consistent": true
+      },
+      {
+        "rank": 5,
+        "cost": 9.0,
+        "changes": [
+          [
+            "disable_dependency",
+            [
+              "S1_B",
+              "S1_C"
+            ]
+          ],
+          [
+            "disable_dependency",
+            [
+              "S2_F",
+              "S2_D"
+            ]
+          ],
+          [
+            "remove_event",
+            "S2_B"
+          ]
+        ],
+        "proven": true,
+        "consistent": true
+      }
+    ],
+    "candidate_timelines_examined": 5,
+    "search_space_log10": 6.020599913279624,
+    "pruned_percent": 99.9995231628418,
+    "time_s": 0.01887027099974148
+  },
+  "branches": [
+    {
+      "branch_id": "B1",
+      "created_by": [
+        "S1_D",
+        "S1_A"
+      ],
+      "arrival_event": "S1_A",
+      "events": [
+        "B1:S1_A",
+        "B1:S1_B",
+        "B1:S1_C",
+        "B1:S1_D"
+      ],
+      "dependencies": [
+        [
+          "B1:S1_A",
+          "B1:S1_B"
+        ],
+        [
+          "B1:S1_B",
+          "B1:S1_C"
+        ],
+        [
+          "B1:S1_C",
+          "B1:S1_D"
+        ],
+        [
+          "S1_D",
+          "B1:S1_A"
+        ]
+      ]
+    },
+    {
+      "branch_id": "B2",
+      "created_by": [
+        "S2_F",
+        "S2_D"
+      ],
+      "arrival_event": "S2_D",
+      "events": [
+        "B2:S2_D",
+        "B2:S2_E",
+        "B2:S2_F"
+      ],
+      "dependencies": [
+        [
+          "B2:S2_D",
+          "B2:S2_E"
+        ],
+        [
+          "B2:S2_E",
+          "B2:S2_F"
+        ],
+        [
+          "S2_F",
+          "B2:S2_D"
+        ]
+      ]
+    }
+  ]
+}

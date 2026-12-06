@@ -1,0 +1,112 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 14,
+    "stage": "Paradox report, k best alternative timelines (exact), branching",
+    "created_at": "2026-12-06T19:05:38.889359+00:00",
+    "exactness_check": "200 tiny instances: 5 best alternatives equal to exhaustive search",
+    "max_alternative_timelines": 5,
+    "paradox_report": [
+        {
+            "Timeline": "01_valid_chain",
+            "Consistent": true,
+            "Causal loops": 0,
+            "Chronology violations": 0,
+            "Logical contradictions": 0,
+            "Responsible dependencies": ""
+        },
+        {
+            "Timeline": "02_valid_time_travel",
+            "Consistent": true,
+            "Causal loops": 0,
+            "Chronology violations": 0,
+            "Logical contradictions": 0,
+            "Responsible dependencies": ""
+        },
+        {
+            "Timeline": "03_simple_paradox",
+            "Consistent": false,
+            "Causal loops": 1,
+            "Chronology violations": 0,
+            "Logical contradictions": 0,
+            "Responsible dependencies": "D->A"
+        },
+        {
+            "Timeline": "04_two_paradoxes",
+            "Consistent": false,
+            "Causal loops": 2,
+            "Chronology violations": 0,
+            "Logical contradictions": 0,
+            "Responsible dependencies": "C->A; F->D"
+        },
+        {
+            "Timeline": "05_invalid_chronology",
+            "Consistent": false,
+            "Causal loops": 0,
+            "Chronology violations": 1,
+            "Logical contradictions": 0,
+            "Responsible dependencies": ""
+        },
+        {
+            "Timeline": "06_synthetic_dag_50",
+            "Consistent": true,
+            "Causal loops": 0,
+            "Chronology violations": 0,
+            "Logical contradictions": 0,
+            "Responsible dependencies": ""
+        },
+        {
+            "Timeline": "07_synthetic_cycle_100",
+            "Consistent": false,
+            "Causal loops": 1,
+            "Chronology violations": 0,
+            "Logical contradictions": 0,
+            "Responsible dependencies": "E099->E010"
+        },
+        {
+            "Timeline": "08_grandfather_logical_future",
+            "Consistent": false,
+            "Causal loops": 0,
+            "Chronology violations": 0,
+            "Logical contradictions": 1,
+            "Responsible dependencies": ""
+        }
+    ],
+    "alternatives": [
+        {
+            "Instance": "hard_n25_d3_s1",
+            "Events": 25,
+            "Paradox loops": 1,
+            "Alternatives found": 5,
+            "Costs (best first)": "49, 50, 50, 50, 51",
+            "All proven": true,
+            "All consistent": true,
+            "Candidates examined": 8,
+            "Search space": "10^27",
+            "Time (s)": 0.1
+        },
+        {
+            "Instance": "hard_n50_d3_s1",
+            "Events": 50,
+            "Paradox loops": 1,
+            "Alternatives found": 5,
+            "Costs (best first)": "64, 64, 65, 65, 65",
+            "All proven": true,
+            "All consistent": true,
+            "Candidates examined": 11,
+            "Search space": "10^49",
+            "Time (s)": 0.1
+        },
+        {
+            "Instance": "hard_n100_d3_s1",
+            "Events": 100,
+            "Paradox loops": 1,
+            "Alternatives found": 5,
+            "Costs (best first)": "99, 99, 100, 100, 100",
+            "All proven": true,
+            "All consistent": true,
+            "Candidates examined": 15,
+            "Search space": "10^101",
+            "Time (s)": 0.8
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "course": "Design and Analysis of Algorithms",
+    "checkpoint": 2,
+    "completed_algorithms": [
+        "DFS",
+        "Tarjan SCC",
+        "Kahn Topological Sort",
+        "Chronology Detection",
+        "Logical Contradiction Detection",
+        "Greedy Repair",
+        "Branch and Bound"
+    ],
+    "scalability_experiments": 30,
+    "greedy_nonoptimal_cost": 4.0,
+    "optimal_repair_cost": 3.0,
+    "optimality_gap_percent": 33.33333333333333,
+    "saved_result_files": [
+        "algorithm_comparison.json",
+        "greedy_nonoptimal_experiment.json",
+        "performance_benchmark.csv",
+        "performance_benchmark.json",
+        "scalability_analysis.csv",
+        "scalability_memory.png",
+        "scalability_time.png"
+    ],
+    "created_at": "2026-12-06T18:28:25.109149+00:00"
+}
