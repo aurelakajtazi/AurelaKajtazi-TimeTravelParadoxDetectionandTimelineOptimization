@@ -1,0 +1,1337 @@
+{
+  "name": "strict_n50_d2_s1",
+  "events": [
+    {
+      "id": "E0",
+      "timestamp": 1804,
+      "remove_cost": 6.0,
+      "delay_cost": 8.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E1",
+      "timestamp": 1840,
+      "remove_cost": 8.0,
+      "delay_cost": 7.0,
+      "modify_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "E2",
+      "timestamp": 1803,
+      "remove_cost": 14.0,
+      "delay_cost": 6.0,
+      "modify_cost": 14.0,
+      "removable": true
+    },
+    {
+      "id": "E3",
+      "timestamp": 1874,
+      "remove_cost": 18.0,
+      "delay_cost": 9.0,
+      "modify_cost": 9.0,
+      "removable": true
+    },
+    {
+      "id": "E4",
+      "timestamp": 1966,
+      "remove_cost": 9.0,
+      "delay_cost": 6.0,
+      "modify_cost": 14.0,
+      "removable": true
+    },
+    {
+      "id": "E5",
+      "timestamp": 1988,
+      "remove_cost": 16.0,
+      "delay_cost": 12.0,
+      "modify_cost": 7.0,
+      "removable": true
+    },
+    {
+      "id": "E6",
+      "timestamp": 1902,
+      "remove_cost": 13.0,
+      "delay_cost": 7.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E7",
+      "timestamp": 1952,
+      "remove_cost": 10.0,
+      "delay_cost": 6.0,
+      "modify_cost": 12.0,
+      "removable": true
+    },
+    {
+      "id": "E8",
+      "timestamp": 1878,
+      "remove_cost": 5.0,
+      "delay_cost": 9.0,
+      "modify_cost": 7.0,
+      "removable": true
+    },
+    {
+      "id": "E9",
+      "timestamp": 1843,
+      "remove_cost": 16.0,
+      "delay_cost": 5.0,
+      "modify_cost": 8.0,
+      "removable": true
+    },
+    {
+      "id": "E10",
+      "timestamp": 1950,
+      "remove_cost": 8.0,
+      "delay_cost": 6.0,
+      "modify_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "E11",
+      "timestamp": 1927,
+      "remove_cost": 11.0,
+      "delay_cost": 10.0,
+      "modify_cost": 4.0,
+      "removable": true
+    },
+    {
+      "id": "E12",
+      "timestamp": 1879,
+      "remove_cost": 14.0,
+      "delay_cost": 5.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E13",
+      "timestamp": 1877,
+      "remove_cost": 8.0,
+      "delay_cost": 3.0,
+      "modify_cost": 3.0,
+      "removable": true
+    },
+    {
+      "id": "E14",
+      "timestamp": 1826,
+      "remove_cost": 18.0,
+      "delay_cost": 8.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E15",
+      "timestamp": 1876,
+      "remove_cost": 8.0,
+      "delay_cost": 10.0,
+      "modify_cost": 12.0,
+      "removable": true
+    },
+    {
+      "id": "E16",
+      "timestamp": 1981,
+      "remove_cost": 12.0,
+      "delay_cost": 10.0,
+      "modify_cost": 6.0,
+      "removable": true
+    },
+    {
+      "id": "E17",
+      "timestamp": 1867,
+      "remove_cost": 6.0,
+      "delay_cost": 3.0,
+      "modify_cost": 6.0,
+      "removable": true
+    },
+    {
+      "id": "E18",
+      "timestamp": 1913,
+      "remove_cost": 18.0,
+      "delay_cost": 7.0,
+      "modify_cost": 11.0,
+      "removable": true
+    },
+    {
+      "id": "E19",
+      "timestamp": 1919,
+      "remove_cost": 9.0,
+      "delay_cost": 6.0,
+      "modify_cost": 6.0,
+      "removable": true
+    },
+    {
+      "id": "E20",
+      "timestamp": 1988,
+      "remove_cost": 5.0,
+      "delay_cost": 9.0,
+      "modify_cost": 8.0,
+      "removable": true
+    },
+    {
+      "id": "E21",
+      "timestamp": 1969,
+      "remove_cost": 17.0,
+      "delay_cost": 7.0,
+      "modify_cost": 12.0,
+      "removable": false
+    },
+    {
+      "id": "E22",
+      "timestamp": 1876,
+      "remove_cost": 12.0,
+      "delay_cost": 11.0,
+      "modify_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "E23",
+      "timestamp": 1802,
+      "remove_cost": 16.0,
+      "delay_cost": 6.0,
+      "modify_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "E24",
+      "timestamp": 1943,
+      "remove_cost": 6.0,
+      "delay_cost": 7.0,
+      "modify_cost": 11.0,
+      "removable": true
+    },
+    {
+      "id": "E25",
+      "timestamp": 1871,
+      "remove_cost": 8.0,
+      "delay_cost": 10.0,
+      "modify_cost": 7.0,
+      "removable": true
+    },
+    {
+      "id": "E26",
+      "timestamp": 1852,
+      "remove_cost": 17.0,
+      "delay_cost": 6.0,
+      "modify_cost": 14.0,
+      "removable": true
+    },
+    {
+      "id": "E27",
+      "timestamp": 1904,
+      "remove_cost": 5.0,
+      "delay_cost": 12.0,
+      "modify_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "E28",
+      "timestamp": 1855,
+      "remove_cost": 18.0,
+      "delay_cost": 9.0,
+      "modify_cost": 10.0,
+      "removable": true
+    },
+    {
+      "id": "E29",
+      "timestamp": 1816,
+      "remove_cost": 18.0,
+      "delay_cost": 11.0,
+      "modify_cost": 6.0,
+      "removable": true
+    },
+    {
+      "id": "E30",
+      "timestamp": 1829,
+      "remove_cost": 16.0,
+      "delay_cost": 12.0,
+      "modify_cost": 12.0,
+      "removable": true
+    },
+    {
+      "id": "E31",
+      "timestamp": 1806,
+      "remove_cost": 18.0,
+      "delay_cost": 2.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E32",
+      "timestamp": 1907,
+      "remove_cost": 6.0,
+      "delay_cost": 9.0,
+      "modify_cost": 5.0,
+      "removable": true
+    },
+    {
+      "id": "E33",
+      "timestamp": 1975,
+      "remove_cost": 14.0,
+      "delay_cost": 8.0,
+      "modify_cost": 7.0,
+      "removable": true
+    },
+    {
+      "id": "E34",
+      "timestamp": 1944,
+      "remove_cost": 6.0,
+      "delay_cost": 7.0,
+      "modify_cost": 5.0,
+      "removable": true
+    },
+    {
+      "id": "E35",
+      "timestamp": 1844,
+      "remove_cost": 16.0,
+      "delay_cost": 7.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E36",
+      "timestamp": 1946,
+      "remove_cost": 18.0,
+      "delay_cost": 12.0,
+      "modify_cost": 10.0,
+      "removable": true
+    },
+    {
+      "id": "E37",
+      "timestamp": 1976,
+      "remove_cost": 10.0,
+      "delay_cost": 2.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E38",
+      "timestamp": 1960,
+      "remove_cost": 15.0,
+      "delay_cost": 4.0,
+      "modify_cost": 9.0,
+      "removable": true
+    },
+    {
+      "id": "E39",
+      "timestamp": 1876,
+      "remove_cost": 14.0,
+      "delay_cost": 7.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E40",
+      "timestamp": 1878,
+      "remove_cost": 11.0,
+      "delay_cost": 12.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E41",
+      "timestamp": 1993,
+      "remove_cost": 15.0,
+      "delay_cost": 5.0,
+      "modify_cost": 15.0,
+      "removable": true
+    },
+    {
+      "id": "E42",
+      "timestamp": 1882,
+      "remove_cost": 15.0,
+      "delay_cost": 2.0,
+      "modify_cost": 4.0,
+      "removable": true
+    },
+    {
+      "id": "E43",
+      "timestamp": 1963,
+      "remove_cost": 12.0,
+      "delay_cost": 3.0,
+      "modify_cost": 10.0,
+      "removable": true
+    },
+    {
+      "id": "E44",
+      "timestamp": 1910,
+      "remove_cost": 9.0,
+      "delay_cost": 10.0,
+      "modify_cost": 4.0,
+      "removable": true
+    },
+    {
+      "id": "E45",
+      "timestamp": 1906,
+      "remove_cost": 9.0,
+      "delay_cost": 8.0,
+      "modify_cost": 8.0,
+      "removable": true
+    },
+    {
+      "id": "E46",
+      "timestamp": 1843,
+      "remove_cost": 9.0,
+      "delay_cost": 5.0,
+      "modify_cost": 5.0,
+      "removable": true
+    },
+    {
+      "id": "E47",
+      "timestamp": 1968,
+      "remove_cost": 8.0,
+      "delay_cost": 6.0,
+      "modify_cost": 8.0,
+      "removable": true
+    },
+    {
+      "id": "E48",
+      "timestamp": 1822,
+      "remove_cost": 15.0,
+      "delay_cost": 10.0,
+      "modify_cost": 12.0,
+      "removable": true
+    },
+    {
+      "id": "E49",
+      "timestamp": 1850,
+      "remove_cost": 10.0,
+      "delay_cost": 7.0,
+      "modify_cost": 5.0,
+      "removable": true
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "E0",
+      "target": "E7",
+      "kind": "causal",
+      "active": true,
+      "required": true,
+      "can_disable": false,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E0",
+      "target": "E21",
+      "kind": "causal",
+      "active": true,
+      "required": true,
+      "can_disable": false,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E0",
+      "target": "E22",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E0",
+      "target": "E46",
+      "kind": "causal",
+      "active": true,
+      "required": true,
+      "can_disable": false,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E1",
+      "target": "E3",
+      "kind": "causal",
+      "active": true,
+      "required": true,
+      "can_disable": false,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E1",
+      "target": "E15",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E1",
+      "target": "E21",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E1",
+      "target": "E27",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E1",
+      "target": "E40",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E1",
+      "target": "E45",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E2",
+      "target": "E9",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E2",
+      "target": "E38",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E3",
+      "target": "E20",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E3",
+      "target": "E35",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 8.0
+    },
+    {
+      "source": "E4",
+      "target": "E36",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E5",
+      "target": "E28",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E6",
+      "target": "E21",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E6",
+      "target": "E25",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E6",
+      "target": "E29",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E7",
+      "target": "E3",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E7",
+      "target": "E34",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E8",
+      "target": "E4",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E8",
+      "target": "E40",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 8.0
+    },
+    {
+      "source": "E8",
+      "target": "E49",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E9",
+      "target": "E28",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E9",
+      "target": "E39",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E10",
+      "target": "E17",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E11",
+      "target": "E18",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E12",
+      "target": "E9",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E12",
+      "target": "E13",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E12",
+      "target": "E29",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E13",
+      "target": "E7",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E13",
+      "target": "E22",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E14",
+      "target": "E22",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E14",
+      "target": "E31",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E14",
+      "target": "E45",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E15",
+      "target": "E45",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E16",
+      "target": "E47",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E17",
+      "target": "E6",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E17",
+      "target": "E36",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E17",
+      "target": "E37",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E17",
+      "target": "E46",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E18",
+      "target": "E7",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E18",
+      "target": "E49",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E19",
+      "target": "E26",
+      "kind": "causal",
+      "active": true,
+      "required": true,
+      "can_disable": false,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E19",
+      "target": "E28",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E21",
+      "target": "E9",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 8.0
+    },
+    {
+      "source": "E21",
+      "target": "E12",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E21",
+      "target": "E25",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E22",
+      "target": "E12",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E25",
+      "target": "E36",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E25",
+      "target": "E40",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E25",
+      "target": "E43",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E27",
+      "target": "E32",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E27",
+      "target": "E34",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E27",
+      "target": "E45",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E28",
+      "target": "E24",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E28",
+      "target": "E40",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E29",
+      "target": "E33",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E29",
+      "target": "E35",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E30",
+      "target": "E4",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E31",
+      "target": "E45",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E31",
+      "target": "E47",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E32",
+      "target": "E35",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E33",
+      "target": "E47",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E34",
+      "target": "E13",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E34",
+      "target": "E47",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E35",
+      "target": "E7",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E35",
+      "target": "E34",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E35",
+      "target": "E48",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E37",
+      "target": "E21",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E37",
+      "target": "E38",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E38",
+      "target": "E46",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E38",
+      "target": "E49",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E39",
+      "target": "E14",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E39",
+      "target": "E37",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E39",
+      "target": "E42",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E40",
+      "target": "E38",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 8.0
+    },
+    {
+      "source": "E40",
+      "target": "E48",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E42",
+      "target": "E8",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E42",
+      "target": "E16",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E42",
+      "target": "E21",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E43",
+      "target": "E23",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E43",
+      "target": "E49",
+      "kind": "causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E44",
+      "target": "E6",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E44",
+      "target": "E43",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E45",
+      "target": "E0",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 6.0
+    },
+    {
+      "source": "E45",
+      "target": "E2",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E46",
+      "target": "E18",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E46",
+      "target": "E42",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E47",
+      "target": "E8",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    },
+    {
+      "source": "E47",
+      "target": "E15",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E47",
+      "target": "E35",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "E47",
+      "target": "E46",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 9.0
+    },
+    {
+      "source": "E48",
+      "target": "E16",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 8.0
+    },
+    {
+      "source": "E48",
+      "target": "E21",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 1.0
+    },
+    {
+      "source": "E48",
+      "target": "E29",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 7.0
+    },
+    {
+      "source": "E48",
+      "target": "E42",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 2.0
+    },
+    {
+      "source": "E49",
+      "target": "E9",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 3.0
+    },
+    {
+      "source": "E49",
+      "target": "E47",
+      "kind": "time_travel_causal",
+      "active": true,
+      "required": false,
+      "can_disable": true,
+      "disable_cost": 10.0
+    }
+  ],
+  "constraints": [
+    {
+      "type": "excludes",
+      "if_active": "E49",
+      "excludes": "E1"
+    },
+    {
+      "type": "excludes",
+      "if_active": "E6",
+      "excludes": "E13"
+    }
+  ],
+  "time_travel_operations": [
+    {
+      "id": "TT0",
+      "depart": "E43",
+      "arrive": "E26",
+      "action": "intervention",
+      "active": true,
+      "block_cost": 15.0
+    },
+    {
+      "id": "TT1",
+      "depart": "E19",
+      "arrive": "E43",
+      "action": "intervention",
+      "active": true,
+      "block_cost": 12.0
+    }
+  ]
+}
