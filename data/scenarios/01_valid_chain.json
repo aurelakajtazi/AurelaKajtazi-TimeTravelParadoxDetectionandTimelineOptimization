@@ -1,0 +1,88 @@
+{
+  "name": "valid_chain",
+  "description": "Straight causal sequence with no paradox.",
+  "category": "phase1",
+  "events": [
+    {
+      "id": "A",
+      "timestamp": 1900,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Historical event A",
+      "importance": 8,
+      "remove_cost": 8.0,
+      "modify_cost": 10.0,
+      "delay_cost": 11.0,
+      "removable": true
+    },
+    {
+      "id": "B",
+      "timestamp": 1920,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Historical event B",
+      "importance": 4,
+      "remove_cost": 4.0,
+      "modify_cost": 6.0,
+      "delay_cost": 7.0,
+      "removable": true
+    },
+    {
+      "id": "C",
+      "timestamp": 1950,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Historical event C",
+      "importance": 7,
+      "remove_cost": 7.0,
+      "modify_cost": 9.0,
+      "delay_cost": 10.0,
+      "removable": true
+    },
+    {
+      "id": "D",
+      "timestamp": 2000,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Historical event D",
+      "importance": 9,
+      "remove_cost": 9.0,
+      "modify_cost": 11.0,
+      "delay_cost": 12.0,
+      "removable": true
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "A",
+      "target": "B",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "B",
+      "target": "C",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "C",
+      "target": "D",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    }
+  ],
+  "time_travel_operations": [],
+  "constraints": [],
+  "max_candidate_timelines": 1000,
+  "expected_structural_consistency": true
+}

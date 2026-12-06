@@ -1,0 +1,139 @@
+{
+  "name": "two_paradoxes",
+  "description": "Two disjoint causal cycles, requiring two separate interventions.",
+  "category": "phase1",
+  "events": [
+    {
+      "id": "A",
+      "timestamp": 1900,
+      "location": "Historical site",
+      "entities": [],
+      "description": "A",
+      "importance": 9,
+      "remove_cost": 9.0,
+      "modify_cost": 11.0,
+      "delay_cost": 12.0,
+      "removable": true
+    },
+    {
+      "id": "B",
+      "timestamp": 1910,
+      "location": "Historical site",
+      "entities": [],
+      "description": "B",
+      "importance": 2,
+      "remove_cost": 2.0,
+      "modify_cost": 4.0,
+      "delay_cost": 5.0,
+      "removable": true
+    },
+    {
+      "id": "C",
+      "timestamp": 1920,
+      "location": "Historical site",
+      "entities": [],
+      "description": "C",
+      "importance": 5,
+      "remove_cost": 5.0,
+      "modify_cost": 7.0,
+      "delay_cost": 8.0,
+      "removable": true
+    },
+    {
+      "id": "D",
+      "timestamp": 1950,
+      "location": "Historical site",
+      "entities": [],
+      "description": "D",
+      "importance": 4,
+      "remove_cost": 4.0,
+      "modify_cost": 6.0,
+      "delay_cost": 7.0,
+      "removable": true
+    },
+    {
+      "id": "E",
+      "timestamp": 1960,
+      "location": "Historical site",
+      "entities": [],
+      "description": "E",
+      "importance": 3,
+      "remove_cost": 3.0,
+      "modify_cost": 5.0,
+      "delay_cost": 6.0,
+      "removable": true
+    },
+    {
+      "id": "F",
+      "timestamp": 1970,
+      "location": "Historical site",
+      "entities": [],
+      "description": "F",
+      "importance": 8,
+      "remove_cost": 8.0,
+      "modify_cost": 10.0,
+      "delay_cost": 11.0,
+      "removable": true
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "A",
+      "target": "B",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "B",
+      "target": "C",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "C",
+      "target": "A",
+      "kind": "time_travel_causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 4.0
+    },
+    {
+      "source": "D",
+      "target": "E",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "E",
+      "target": "F",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "F",
+      "target": "D",
+      "kind": "time_travel_causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 2.0
+    }
+  ],
+  "time_travel_operations": [],
+  "constraints": [],
+  "max_candidate_timelines": 1000,
+  "expected_structural_consistency": false
+}

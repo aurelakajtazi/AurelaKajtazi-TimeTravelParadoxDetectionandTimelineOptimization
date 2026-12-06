@@ -1,0 +1,124 @@
+{
+  "name": "valid_time_travel",
+  "description": "A travel backwards in physical time without a cyclic causal dependency.",
+  "category": "phase1",
+  "events": [
+    {
+      "id": "A",
+      "timestamp": 1900,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Historical root",
+      "importance": 10,
+      "remove_cost": 10.0,
+      "modify_cost": 12.0,
+      "delay_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "B",
+      "timestamp": 1920,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Technology emerges",
+      "importance": 7,
+      "remove_cost": 7.0,
+      "modify_cost": 9.0,
+      "delay_cost": 10.0,
+      "removable": true
+    },
+    {
+      "id": "C",
+      "timestamp": 1950,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Travelling machine built",
+      "importance": 7,
+      "remove_cost": 7.0,
+      "modify_cost": 9.0,
+      "delay_cost": 10.0,
+      "removable": true
+    },
+    {
+      "id": "D",
+      "timestamp": 2000,
+      "location": "Historical site",
+      "entities": [
+        "Traveler"
+      ],
+      "description": "Traveler departs",
+      "importance": 10,
+      "remove_cost": 10.0,
+      "modify_cost": 12.0,
+      "delay_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "T",
+      "timestamp": 1905,
+      "location": "Historical site",
+      "entities": [
+        "Traveler"
+      ],
+      "description": "Traveler arrives in the past, does not change A-D",
+      "importance": 3,
+      "remove_cost": 3.0,
+      "modify_cost": 5.0,
+      "delay_cost": 6.0,
+      "removable": true
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "A",
+      "target": "B",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "B",
+      "target": "C",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "C",
+      "target": "D",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "D",
+      "target": "T",
+      "kind": "time_travel_causal",
+      "reason": "Traveler departs before arriving",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 2.0
+    }
+  ],
+  "time_travel_operations": [
+    {
+      "id": "TT1",
+      "depart": "D",
+      "arrive": "T",
+      "entity": "Traveler",
+      "year_depart": 2000,
+      "year_arrive": 1905,
+      "action": "observation_only",
+      "block_cost": 2
+    }
+  ],
+  "constraints": [],
+  "max_candidate_timelines": 1000,
+  "expected_structural_consistency": true
+}

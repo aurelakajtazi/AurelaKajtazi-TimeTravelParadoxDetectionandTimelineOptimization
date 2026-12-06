@@ -1,0 +1,127 @@
+{
+  "name": "grandfather_logical_paradox",
+  "description": "No structural cycle, but an intervention excludes a required ancestor event. Future part.",
+  "category": "phase2",
+  "events": [
+    {
+      "id": "A",
+      "timestamp": 1900,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Ancestor survives",
+      "importance": 10,
+      "remove_cost": 10.0,
+      "modify_cost": 12.0,
+      "delay_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "B",
+      "timestamp": 1930,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Parent is born",
+      "importance": 10,
+      "remove_cost": 10.0,
+      "modify_cost": 12.0,
+      "delay_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "C",
+      "timestamp": 2000,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Traveler is born",
+      "importance": 10,
+      "remove_cost": 10.0,
+      "modify_cost": 12.0,
+      "delay_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "D",
+      "timestamp": 2050,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Traveler departs",
+      "importance": 10,
+      "remove_cost": 10.0,
+      "modify_cost": 12.0,
+      "delay_cost": 13.0,
+      "removable": true
+    },
+    {
+      "id": "E",
+      "timestamp": 1905,
+      "location": "Historical site",
+      "entities": [],
+      "description": "Traveler prevents ancestor survival",
+      "importance": 3,
+      "remove_cost": 3.0,
+      "modify_cost": 5.0,
+      "delay_cost": 6.0,
+      "removable": true
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "A",
+      "target": "B",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "B",
+      "target": "C",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "C",
+      "target": "D",
+      "kind": "causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 5.0
+    },
+    {
+      "source": "D",
+      "target": "E",
+      "kind": "time_travel_causal",
+      "reason": "Causal dependency",
+      "active": true,
+      "can_disable": true,
+      "disable_cost": 3.0
+    }
+  ],
+  "time_travel_operations": [
+    {
+      "id": "TT1",
+      "depart": "D",
+      "arrive": "E",
+      "entity": "Traveler",
+      "year_depart": 2050,
+      "year_arrive": 1905,
+      "action": "prevent_ancestor",
+      "block_cost": 3
+    }
+  ],
+  "constraints": [
+    {
+      "type": "excludes",
+      "if_active": "E",
+      "excludes": "A",
+      "description": "E forbids A, yet A is required for D."
+    }
+  ],
+  "max_candidate_timelines": 1000,
+  "expected_structural_consistency": true
+}
