@@ -1,0 +1,33 @@
+# A fictional timeline that contains every kind of paradox at the same time.
+@1900 A  | Prizren   | Ancestor
+@1930 B  | Prizren   | Parent
+@1960 C  | Prishtina | Traveler
+@2020 D  | Prishtina | Traveler           # the traveller leaves 2020
+@1950 E  | Peja      | Traveler, Parent   # ... and arrives in 1950, meeting the parent in Peja
+@1950 G  | Gjakova   | Parent             # the records place the parent in Gjakova that year
+@1990 H  | Prishtina | Archive
+@1970 X  | Ferizaj   | Factory
+@1970 Y  | Ferizaj   | Workers
+
+A => B
+B => C
+C => D
+E => C        # the meeting leads to the traveller's birth: the loop goes through the time travel
+H => G        # a 1950 event caused by a 1990 one
+X => Y
+Y => X        # two same-year events that cause each other, no time travel involved
+D ~> E
+E !! A        # the visit rules out the ancestor's survival
+
+price drop A 10
+price drop B 9
+price drop E 4
+price drop G 3
+price drop H 2
+price drop X 6
+price drop Y 5
+price cut D ~> E 7
+price cut E => C 6
+price cut H => G 1
+price cut X => Y 3
+price cut Y => X 4

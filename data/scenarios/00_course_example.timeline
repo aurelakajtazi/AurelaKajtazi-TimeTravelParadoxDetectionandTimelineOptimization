@@ -1,0 +1,13 @@
+# The course example in timeline notation: four events, one time travel back to the first.
+@1900 E1
+@1920 E2
+@1950 E3
+@2000 E4
+
+E1 => E2
+E2 => E3
+E3 => E4
+E4 ~> E1
+
+price drop E1 10
+price cut E4 ~> E1 5
