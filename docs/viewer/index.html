@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline Paradox Viewer · certified repairs</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #dedede;
+    --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+    --link: #8f8f8f; --travel: #6a4ce2; --rule: #ec4647; --focus: #f47230;
+    --cycle-model: #257de0; --strict-model: #00b894; --good: #006c10; --good-bg: #e6f4e8;
+    --warn-bg: #fff4e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-0: #111111; --surface-1: #191919; --border: #333333;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+      --link: #7a7a7a; --travel: #9887ef; --rule: #eb6263; --focus: #e76624;
+      --cycle-model: #338ced; --strict-model: #00a888; --good: #0aac23; --good-bg: #13301a;
+      --warn-bg: #3a2a10;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #333333;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --link: #7a7a7a; --travel: #9887ef; --rule: #eb6263; --focus: #e76624;
+    --cycle-model: #338ced; --strict-model: #00a888; --good: #0aac23; --good-bg: #13301a;
+    --warn-bg: #3a2a10;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--surface-0); color: var(--text-primary); min-height: 100vh; }
+  header { padding: 20px 28px 8px; max-width: 1280px; margin: 0 auto; }
+  header h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--text-secondary); max-width: 900px; }
+  nav { display: flex; gap: 6px; padding: 12px 28px 0; max-width: 1280px; margin: 0 auto; flex-wrap: wrap; }
+  nav button, .seg button { font: inherit; border: 1px solid var(--border); background: var(--surface-1);
+    color: var(--text-primary); padding: 6px 14px; border-radius: 8px; cursor: pointer; }
+  nav button[aria-selected="true"], .seg button[aria-pressed="true"] {
+    background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+  main { max-width: 1280px; margin: 0 auto; padding: 14px 28px 40px; }
+  .controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .controls label { color: var(--text-secondary); font-size: 13px; }
+  select, textarea { font: inherit; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  .seg { display: inline-flex; gap: 4px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 8px; }
+  .card h3 { font-size: 13px; margin: 12px 0 6px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+  .chart-wrap { overflow-x: auto; }
+  .layout > .card, .layout > div { align-self: start; }
+  .syntax td { padding: 3px 8px 3px 0; border: 0; color: var(--text-secondary); font-size: 13px; }
+  svg text { fill: var(--text-primary); font-size: 12px; }
+  svg .muted { fill: var(--text-secondary); }
+  .finding { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+  .finding:hover, .finding.on { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus) inset; }
+  .finding b { display: block; font-size: 13px; }
+  .finding span { color: var(--text-secondary); font-size: 13px; }
+  .repair { border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; cursor: pointer; }
+  .repair.on { border-color: var(--text-primary); box-shadow: 0 0 0 1px var(--text-primary) inset; }
+  .badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
+  .badge.proven { background: var(--good-bg); color: var(--good); }
+  .badge.open { background: var(--warn-bg); }
+  .cert { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .cert div { border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; }
+  .cert strong { display: block; font-size: 22px; }
+  .cert small { color: var(--text-secondary); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 8px 0 0; }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+  .tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    display: none; z-index: 10; max-width: 320px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+  .note { color: var(--text-secondary); font-size: 13px; }
+  .error { color: var(--rule); font-size: 13px; white-space: pre-wrap; }
+  textarea { width: 100%; min-height: 300px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .hidden { display: none; }
+  .theme { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Timeline Paradox Viewer</h1>
+  <p>Find the paradoxes in a timeline, see why each one happens, and compare the cheapest repairs.
+     Every repair shown here comes with a proof: no other permitted repair is cheaper.</p>
+</header>
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="explore">Explore a scenario</button>
+  <button role="tab" aria-selected="false" data-tab="certs">Optimality certificates</button>
+  <button role="tab" aria-selected="false" data-tab="own">Write your own timeline</button>
+  <button class="theme" id="theme" title="switch light / dark">◐ theme</button>
+</nav>
+<main>
+  <!-- ======================= Explore ======================= -->
+  <section id="tab-explore">
+    <div class="controls">
+      <label>Scenario <select id="scenario"></select></label>
+      <span class="seg" id="policy">
+        <button aria-pressed="true" data-v="forbid-loops">Loops forbidden</button>
+        <button aria-pressed="false" data-v="allow-consistent-loops">Consistent loops allowed</button>
+      </span>
+      <span class="seg" id="state">
+        <button aria-pressed="true" data-v="before">Before repair</button>
+        <button aria-pressed="false" data-v="after">After repair</button>
+      </span>
+    </div>
+    <div class="layout">
+      <div class="card">
+        <div class="chart-wrap"><svg id="chart" role="img" aria-label="timeline graph"></svg></div>
+        <div class="legend">
+          <span><i style="border-color:var(--link)"></i>cause → effect</span>
+          <span><i style="border-color:var(--travel);border-top-style:dashed"></i>time travel (back in time)</span>
+          <span><i style="border-color:var(--rule);border-top-style:dotted"></i>"rules out"</span>
+          <span><i style="border-color:var(--focus);border-top-width:4px"></i>selected finding</span>
+          <span>✕ dropped event · ✂ cut link</span>
+        </div>
+        <p class="note" id="axisnote">Horizontal position = year. Rows = places.</p>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <h2 id="verdict"></h2>
+          <div id="findings"></div>
+          <div id="allowed"></div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <h2>Cheapest repairs</h2>
+          <div id="repairs"></div>
+        </div>
+        <div class="card">
+          <h2>Certificate for the selected repair</h2>
+          <div class="cert" id="cert"></div>
+          <p class="note">UB = price of this repair. LB = proven lower bound: no permitted repair costs less.
+            Gap = (UB − LB) / UB. A gap of 0 means the repair is optimal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Certificates ======================= -->
+  <section id="tab-certs" class="hidden">
+    <div class="card">
+      <h2>Where is the true optimum? Every benchmark instance from the Kaggle run</h2>
+      <p class="note">Each row is one instance. The dot is the repair we found (UB, drawn at 100%).
+        The bar runs down to the proven lower bound (LB). The true optimum is guaranteed to be on the bar.
+        A single dot with ✓ means LB = UB: proven optimal.</p>
+      <div class="chart-wrap"><svg id="certchart" role="img" aria-label="certified bounds per instance"></svg></div>
+      <div class="legend">
+        <span><i style="border-color:var(--cycle-model);border-top-width:6px"></i>cycle-repair model (ILP v2 / v3)</span>
+        <span><i style="border-color:var(--strict-model);border-top-width:6px"></i>strict model, all operations (strict ILP)</span>
+      </div>
+      <h3>Table view</h3>
+      <div style="max-height:360px;overflow:auto"><table id="certtable"></table></div>
+    </div>
+  </section>
+
+  <!-- ======================= Your own ======================= -->
+  <section id="tab-own" class="hidden">
+    <div class="layout">
+      <div class="card">
+        <h2>Timeline notation</h2>
+        <textarea id="source" spellcheck="false"></textarea>
+        <div class="controls" style="margin-top:8px">
+          <button id="run" style="font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:var(--text-primary);color:var(--surface-1);cursor:pointer">Analyse and repair</button>
+          <span class="seg" id="ownpolicy">
+            <button aria-pressed="true" data-v="forbid-loops">Loops forbidden</button>
+            <button aria-pressed="false" data-v="allow-consistent-loops">Consistent loops allowed</button>
+          </span>
+        </div>
+        <div class="error" id="err"></div>
+        <table class="syntax" style="margin-top:10px">
+          <tr><td><code>@1950 E3 | Peja | Arben, Dita</code></td><td>event: year, id, place, people</td></tr>
+          <tr><td><code>A =&gt; B</code></td><td>A causes B</td></tr>
+          <tr><td><code>A ~&gt; B</code></td><td>time travel from A back to B</td></tr>
+          <tr><td><code>A !! B</code></td><td>A rules out B</td></tr>
+          <tr><td><code>price drop A 4</code> · <code>price cut A ~&gt; B 5</code></td><td>what a repair may change, and its price (unpriced = not allowed)</td></tr>
+        </table>
+        <p class="note">The exact search runs in your browser: branch and bound over the permitted repairs.</p>
+        <h3>Your timeline</h3>
+        <div class="chart-wrap"><svg id="ownchart" role="img" aria-label="your timeline"></svg></div>
+      </div>
+      <div>
+        <div class="card" id="ownresult"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="tooltip" id="tip"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+"use strict";
+const DATA = window.TIMELINE_VIEWER_DATA;
+const $ = s => document.querySelector(s);
+const tip = $("#tip");
+const NS = "http://www.w3.org/2000/svg";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function showTip(evt, html) { tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.min(evt.clientX + 14, innerWidth - 330) + "px"; tip.style.top = (evt.clientY + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+// ---------- theme toggle ----------
+$("#theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme
+    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+};
+
+// ---------- tabs ----------
+document.querySelectorAll("nav [role=tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav [role=tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["explore", "certs", "own"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  if (b.dataset.tab === "certs") drawCertificates();
+  history.replaceState(null, "", "#" + b.dataset.tab);
+});
+function segmented(id, onChange) {
+  const box = $(id);
+  box.querySelectorAll("button").forEach(b => b.onclick = () => {
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    onChange(b.dataset.v);
+  });
+  return () => box.querySelector("[aria-pressed=true]").dataset.v;
+}
+
+// ---------- timeline drawing ----------
+// x = year (true scale), one row per place; events of the same year and place are stacked.
+function drawTimeline(svg, tl, opts) {
+  svg.innerHTML = "";
+  const { focus = null, dropped = new Set(), cut = new Set() } = opts;
+  const events = tl.events.filter(e => e.active !== false);
+  if (!events.length) return;
+  const places = [...new Set(events.slice().sort((a, b) => a.year - b.year).map(e => e.place || "unknown"))];
+  const years = events.map(e => e.year);
+  let y0 = Math.min(...years), y1 = Math.max(...years);
+  if (y0 === y1) { y0 -= 10; y1 += 10; }
+  const left = 110, right = 30, rowH = 86;
+  const many = events.length > 40;
+  const W = Math.max(760, Math.min(2400, left + right + (many ? events.length * 14 : 760)));
+  const stackCount = new Map();
+  events.forEach(e => { const k = (e.place || "unknown") + "|" + e.year; stackCount.set(k, (stackCount.get(k) || 0) + 1); });
+  const rowExtra = places.map(p => Math.max(1, ...events.filter(e => (e.place || "unknown") === p)
+    .map(e => stackCount.get(p + "|" + e.year))));
+  // headroom for the time-travel arcs, which bend upwards
+  const span = W - left - right;
+  let maxTravel = 0;
+  tl.links.forEach(l => { if (l.travel && l.active !== false) {
+    const a = events.find(e => e.id === l.from), b = events.find(e => e.id === l.to);
+    if (a && b) maxTravel = Math.max(maxTravel, Math.abs(a.year - b.year) / (y1 - y0) * span); } });
+  const rowTop = []; let acc = 20 + Math.max(20, 0.5 * Math.max(40, maxTravel * 0.18));
+  places.forEach((p, i) => { rowTop.push(acc); acc += rowH + (rowExtra[i] - 1) * 26; });
+  const H = acc + 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (many) { svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.width = ""; }
+  else { svg.removeAttribute("width"); svg.removeAttribute("height"); svg.style.width = "100%"; svg.style.height = "auto"; }
+  const x = yr => left + (yr - y0) / (y1 - y0) * (W - left - right);
+
+  // year grid
+  const step = niceStep((y1 - y0) / 8);
+  for (let t = Math.ceil(y0 / step) * step; t <= y1; t += step) {
+    el("line", { x1: x(t), x2: x(t), y1: 10, y2: H - 26, stroke: "var(--grid)" }, svg);
+    el("text", { x: x(t), y: H - 10, "text-anchor": "middle", class: "muted" }, svg).textContent = t;
+  }
+  places.forEach((p, i) => {
+    const t = el("text", { x: 8, y: rowTop[i] + 30, class: "muted" }, svg);
+    t.textContent = p === "unknown" ? "(no place)" : p.length > 14 ? p.slice(0, 13) + "…" : p;
+  });
+
+  // positions
+  const pos = new Map(), seen = new Map();
+  events.forEach(e => {
+    const p = e.place || "unknown", k = p + "|" + e.year, n = seen.get(k) || 0; seen.set(k, n + 1);
+    pos.set(e.id, { x: x(e.year), y: rowTop[places.indexOf(p)] + 26 + n * 26 });
+  });
+  const focusEvents = new Set(focus ? focus.events : []);
+  const focusLinks = new Set();
+  if (focus && focus.loop) for (let i = 0; i + 1 < focus.loop.length; i++) focusLinks.add(focus.loop[i] + "|" + focus.loop[i + 1]);
+  if (focus && focus.responsible) focusLinks.add(focus.responsible[0] + "|" + focus.responsible[1]);
+  if (focus && focus.chain) for (let i = 0; i + 1 < focus.chain.length; i++) focusLinks.add(focus.chain[i] + "|" + focus.chain[i + 1]);
+
+  const defs = el("defs", {}, svg);
+  [["a-link", "var(--link)"], ["a-travel", "var(--travel)"], ["a-focus", "var(--focus)"]].forEach(([id, c]) => {
+    const m = el("marker", { id: svg.id + id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+  });
+
+  // links
+  tl.links.forEach((l, i) => {
+    if (l.active === false || !pos.has(l.from) || !pos.has(l.to)) return;
+    const a = pos.get(l.from), b = pos.get(l.to), key = l.from + "|" + l.to;
+    const isCut = cut.has(key), isFocus = focusLinks.has(key) && !isCut;
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len, r = 10;
+    const sx = a.x + ux * r, sy = a.y + uy * r, ex = b.x - ux * r, ey = b.y - uy * r;
+    const bend = l.travel ? -Math.max(40, Math.abs(dx) * 0.18) : (Math.abs(dy) < 1 ? -18 : 0);
+    const mx = (sx + ex) / 2, my = (sy + ey) / 2 + bend;
+    const color = isFocus ? "var(--focus)" : l.travel ? "var(--travel)" : "var(--link)";
+    const path = el("path", { d: `M${sx},${sy} Q${mx},${my} ${ex},${ey}`, fill: "none", stroke: color,
+      "stroke-width": isFocus ? 4 : 2, "stroke-dasharray": l.travel ? "7 5" : "none",
+      opacity: isCut ? 0.25 : 1, "marker-end": `url(#${svg.id}${isFocus ? "a-focus" : l.travel ? "a-travel" : "a-link"})` }, svg);
+    const hit = el("path", { d: path.getAttribute("d"), fill: "none", stroke: "transparent", "stroke-width": 14 }, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(l.from)} ${l.travel ? "~&gt;" : "=&gt;"} ${esc(l.to)}</b><br>` +
+      (l.travel ? "time travel" : "cause → effect") + (l.cut != null ? `<br>cut price: ${l.cut}` : "<br>cannot be cut") +
+      (isCut ? "<br><b>cut by the repair</b>" : "")));
+    hit.addEventListener("mouseleave", hideTip);
+    if (isCut) { const t = el("text", { x: (sx + 2 * mx + ex) / 4, y: (sy + 2 * my + ey) / 4 + 4, "text-anchor": "middle" }, svg); t.textContent = "✂"; }
+  });
+  // "rules out" lines
+  (tl.rules || []).forEach(rl => {
+    if (!pos.has(rl.p) || !pos.has(rl.q) || dropped.has(rl.p) || dropped.has(rl.q)) return;
+    const a = pos.get(rl.p), b = pos.get(rl.q);
+    el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "var(--rule)", "stroke-width": 2, "stroke-dasharray": "2 4" }, svg);
+    el("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 4, "text-anchor": "middle" }, svg).textContent = "≠";
+  });
+  // events
+  events.forEach(e => {
+    const p = pos.get(e.id), isDropped = dropped.has(e.id), isFocus = focusEvents.has(e.id) && !isDropped;
+    const g = el("g", {}, svg);
+    el("circle", { cx: p.x, cy: p.y, r: isFocus ? 9 : 7, fill: isDropped ? "var(--surface-1)" : isFocus ? "var(--focus)" : "var(--text-primary)",
+      stroke: isDropped ? "var(--text-secondary)" : "var(--surface-1)", "stroke-width": 2 }, g);
+    if (isDropped) { const t = el("text", { x: p.x, y: p.y + 4, "text-anchor": "middle", class: "muted" }, g); t.textContent = "✕"; }
+    if (!many || isFocus) { const t = el("text", { x: p.x, y: p.y + 22, "text-anchor": "middle" }, g); t.textContent = e.id; }
+    el("circle", { cx: p.x, cy: p.y, r: 13, fill: "transparent" }, g);
+    g.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(e.id)}</b> · ${e.year} · ${esc(e.place || "")}` +
+      (e.people && e.people.length ? `<br>people: ${esc(e.people.join(", "))}` : "") +
+      (e.label ? `<br>${esc(e.label)}` : "") + (e.drop != null ? `<br>drop price: ${e.drop}` : "<br>cannot be dropped") +
+      (isDropped ? "<br><b>dropped by the repair</b>" : "")));
+    g.addEventListener("mouseleave", hideTip);
+  });
+}
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1)))); const f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+function describe(change) {
+  const [kind, target] = change;
+  return kind === "remove_event" ? `drop event <b>${esc(target)}</b>` : `cut link <b>${esc(target[0])} → ${esc(target[1])}</b>`;
+}
+function findingHtml(f) {
+  const where = f.responsible ? `<span>responsible link: ${esc(f.responsible[0])} → ${esc(f.responsible[1])}</span><br>` : "";
+  return `<b>${esc(f.type || f.kind)}</b><span>events ${esc((f.events_involved || f.events).slice(0, 8).join(", "))}` +
+    `${(f.events_involved || f.events).length > 8 ? " …" : ""}</span><br>${where}<span>${esc(f.explanation)}</span>`;
+}
+function certHtml(ub, lb, proven) {
+  const gap = ub > 0 ? (100 * (ub - lb) / ub) : 0;
+  return `<div><small>UB (this repair)</small><strong>${ub}</strong></div>` +
+         `<div><small>LB (proven)</small><strong>${lb}</strong></div>` +
+         `<div><small>gap</small><strong>${gap.toFixed(2)}%</strong>${proven ? "<small>✓ optimal</small>" : ""}</div>`;
+}
+
+// ---------- Explore tab ----------
+const sel = $("#scenario");
+DATA.scenarios.forEach((s, i) => { const o = document.createElement("option"); o.value = i; o.textContent = s.file; sel.appendChild(o); });
+let focusIdx = null, repairIdx = 0;
+const getPolicy = segmented("#policy", () => { focusIdx = null; repairIdx = 0; renderExplore(); });
+const getState = segmented("#state", () => renderExplore());
+sel.onchange = () => { focusIdx = null; repairIdx = 0; renderExplore(); };
+
+function renderExplore() {
+  const s = DATA.scenarios[+sel.value], P = s.policies[getPolicy()];
+  $("#verdict").innerHTML = P.consistent ? "✓ Consistent: no paradox" : `✕ ${P.findings.length} finding${P.findings.length > 1 ? "s" : ""}`;
+  $("#findings").innerHTML = P.findings.map((f, i) => `<div class="finding ${i === focusIdx ? "on" : ""}" data-i="${i}">${findingHtml(f)}</div>`).join("");
+  $("#allowed").innerHTML = P.allowed.length ? `<h3>Accepted under this policy</h3>` + P.allowed.map(f =>
+    `<div class="note">time-travel loop ${esc(f.witness_loop.join(" → "))}: it contradicts nothing, so it is allowed</div>`).join("") : "";
+  document.querySelectorAll("#findings .finding").forEach(d => d.onclick = () => { focusIdx = focusIdx === +d.dataset.i ? null : +d.dataset.i; renderExplore(); });
+  const reps = P.repairs.filter(r => r.changes.length || P.consistent);
+  $("#repairs").innerHTML = P.consistent ? `<p class="note">Nothing to repair.</p>` :
+    reps.length ? reps.map((r, i) => `<div class="repair ${i === repairIdx ? "on" : ""}" data-i="${i}"><b>#${r.rank} · price ${r.price}</b>` +
+      `<span class="badge ${r.proven ? "proven" : "open"}">${r.proven ? (i === 0 ? "proven cheapest" : "proven next") : "time limit"}</span>` +
+      `<div class="note">${r.changes.map(describe).join(" · ")}</div></div>`).join("")
+    : `<p class="note">No permitted repair exists: some finding has no priced fix.</p>`;
+  document.querySelectorAll("#repairs .repair").forEach(d => d.onclick = () => { repairIdx = +d.dataset.i; renderExplore(); });
+  const r = reps[repairIdx];
+  const best = reps[0];
+  $("#cert").innerHTML = P.consistent ? certHtml(0, 0, true) : r ? certHtml(r.price, best && best.proven ? best.price : 0, r.proven && r === best) : "";
+  const after = getState() === "after" && r;
+  const dropped = new Set(after ? r.changes.filter(c => c[0] === "remove_event").map(c => c[1]) : []);
+  const cut = new Set(after ? r.changes.filter(c => c[0] === "disable_dependency").map(c => c[1][0] + "|" + c[1][1]) : []);
+  drawTimeline($("#chart"), s, { focus: focusIdx != null ? normFinding(P.findings[focusIdx]) : null, dropped, cut });
+}
+function normFinding(f) { return { events: f.events_involved || f.events, loop: f.witness_loop || f.loop,
+  responsible: f.responsible_dependency || f.responsible, chain: f.causal_chain || f.chain }; }
+
+// ---------- Certificates tab ----------
+let certsDrawn = false;
+function drawCertificates() {
+  if (certsDrawn) return; certsDrawn = true;
+  const rows = DATA.certificates, svg = $("#certchart");
+  const left = 190, right = 120, rowH = 18, top = 40, W = 900;
+  const minPct = Math.min(80, Math.floor(Math.min(...rows.map(r => r.ub > 0 ? 100 * r.lb / r.ub : 100)) / 5) * 5);
+  const H = top + rows.length * rowH + 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  const x = p => left + (p - minPct) / (100 - minPct) * (W - left - right);
+  for (let p = minPct; p <= 100; p += 5) {
+    el("line", { x1: x(p), x2: x(p), y1: top - 8, y2: H - 24, stroke: "var(--grid)" }, svg);
+    el("text", { x: x(p), y: top - 14, "text-anchor": "middle", class: "muted" }, svg).textContent = p + "%";
+  }
+  el("text", { x: x(100), y: H - 6, "text-anchor": "end", class: "muted" }, svg).textContent = "lower bound as % of the repair found (UB = 100%)";
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2, lbp = r.ub > 0 ? 100 * r.lb / r.ub : 100;
+    const color = r.model.startsWith("strict") ? "var(--strict-model)" : "var(--cycle-model)";
+    el("text", { x: left - 10, y: y + 4, "text-anchor": "end" }, svg).textContent = r.instance;
+    if (r.gap > 0) el("line", { x1: x(lbp), x2: x(100), y1: y, y2: y, stroke: color, "stroke-width": 6, "stroke-linecap": "round" }, svg);
+    el("circle", { cx: x(100), cy: y, r: 5, fill: color, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    el("text", { x: x(100) + 12, y: y + 4, class: r.gap > 0 ? "" : "muted" }, svg).textContent =
+      r.gap > 0 ? `gap ${r.gap.toFixed(2)}%` : "✓ proven optimal";
+    const hit = el("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(ev, `<b>${esc(r.instance)}</b> (${esc(r.model)})<br>${r.events} events · ${r.seconds} s` +
+      `<br>UB ${r.ub} · LB ${r.lb} · gap ${r.gap.toFixed(2)}%`));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  $("#certtable").innerHTML = "<tr><th>Instance</th><th>Model</th><th>Events</th><th>UB</th><th>LB</th><th>Gap %</th><th>Seconds</th></tr>" +
+    rows.map(r => `<tr><td>${esc(r.instance)}</td><td>${esc(r.model)}</td><td>${r.events}</td><td>${r.ub}</td><td>${r.lb}</td><td>${r.gap.toFixed(2)}</td><td>${r.seconds}</td></tr>`).join("");
+}
+
+// ---------- Your own timeline ----------
+$("#source").value = DEFAULT_SOURCE();
+const getOwnPolicy = segmented("#ownpolicy", () => runOwn());
+$("#run").onclick = runOwn;
+function runOwn() {
+  $("#err").textContent = "";
+  let tl;
+  try { tl = TimelineEngine.parseNotation($("#source").value); }
+  catch (e) { $("#err").textContent = e.message; return; }
+  const policy = getOwnPolicy(), rep = TimelineEngine.classify(tl, policy);
+  const t0 = performance.now(), r = rep.consistent ? null : TimelineEngine.repair(tl, policy), ms = performance.now() - t0;
+  let html = `<h2>${rep.consistent ? "✓ Consistent: no paradox" : `✕ ${rep.findings.length} finding${rep.findings.length > 1 ? "s" : ""}`}</h2>` +
+    rep.findings.map(f => `<div class="finding">${findingHtml(f)}</div>`).join("") +
+    rep.allowed.map(f => `<div class="note">accepted time-travel loop ${esc(f.loop.join(" → "))}</div>`).join("");
+  if (r) {
+    html += r.found ? `<h3>Cheapest repair</h3><b>price ${r.price}</b><span class="badge ${r.proven ? "proven" : "open"}">${r.proven ? "proven cheapest" : "search limit reached"}</span>` +
+      `<div class="note">${[...r.dropped.map(d => `drop event <b>${esc(d)}</b>`), ...r.cut.map(c => `cut link <b>${esc(c[0])} → ${esc(c[1])}</b>`)].join(" · ")}</div>` +
+      `<div class="cert" style="margin-top:8px">${certHtml(r.price, r.proven ? r.price : 0, r.proven)}</div>` +
+      `<p class="note">${r.nodes} search nodes in ${ms.toFixed(1)} ms.</p>`
+      : `<p class="note">No permitted repair exists: some finding has no priced fix.</p>`;
+  }
+  $("#ownresult").innerHTML = html;
+  drawTimeline($("#ownchart"), tl, { dropped: new Set(r && r.found ? r.dropped : []),
+    cut: new Set(r && r.found ? r.cut.map(c => c[0] + "|" + c[1]) : []) });
+}
+function DEFAULT_SOURCE() {
+  return `# Edit me, then press "Analyse and repair".
+@1900 A  | Prizren   | Ancestor
+@1930 B  | Prizren   | Parent
+@1960 C  | Prishtina | Traveler
+@2020 D  | Prishtina | Traveler
+@1950 E  | Peja      | Traveler, Parent
+@1950 G  | Gjakova   | Parent
+
+A => B
+B => C
+C => D
+E => C
+D ~> E
+E !! A
+
+price drop A 10
+price drop E 4
+price drop G 3
+price cut D ~> E 7
+price cut E => C 6
+`;
+}
+
+renderExplore();
+runOwn();
+// a link such as viewer/#certs opens that tab directly
+{ const t = location.hash.slice(1), b = document.querySelector(`nav [data-tab="${t}"]`); if (b) b.click(); }
+</script>
+</body>
+</html>
