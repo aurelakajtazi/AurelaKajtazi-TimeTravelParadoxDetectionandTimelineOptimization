@@ -1,0 +1,137 @@
+{
+    "project": "Time Travel Paradox Detection and Timeline Optimization",
+    "checkpoint": 17,
+    "stage": "Kinds of paradox, loop policy, double presence, timeline notation, unified exact repair",
+    "created_at": "2026-12-07T02:43:18.143096+00:00",
+    "exactness_check": "200 random timelines: unified repair equal to brute force",
+    "paradox_kinds": [
+        {
+            "Timeline": "01_valid_chain",
+            "Loop policy": "forbid-loops",
+            "Findings": "none",
+            "Allowed loops": 0,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "01_valid_chain",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "none",
+            "Allowed loops": 0,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "02_valid_time_travel",
+            "Loop policy": "forbid-loops",
+            "Findings": "none",
+            "Allowed loops": 0,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "02_valid_time_travel",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "none",
+            "Allowed loops": 0,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "03_simple_paradox",
+            "Loop policy": "forbid-loops",
+            "Findings": "1 time-travel causal loop",
+            "Allowed loops": 0,
+            "Lowest repair price": 3.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "03_simple_paradox",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "none",
+            "Allowed loops": 1,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "04_two_paradoxes",
+            "Loop policy": "forbid-loops",
+            "Findings": "2 time-travel causal loop",
+            "Allowed loops": 0,
+            "Lowest repair price": 4.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "04_two_paradoxes",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "none",
+            "Allowed loops": 2,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "05_invalid_chronology",
+            "Loop policy": "forbid-loops",
+            "Findings": "1 chronology violation",
+            "Allowed loops": 0,
+            "Lowest repair price": 2.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "05_invalid_chronology",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "1 chronology violation",
+            "Allowed loops": 0,
+            "Lowest repair price": 2.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "06_synthetic_dag_50",
+            "Loop policy": "forbid-loops",
+            "Findings": "none",
+            "Allowed loops": 0,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "06_synthetic_dag_50",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "none",
+            "Allowed loops": 0,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "07_synthetic_cycle_100",
+            "Loop policy": "forbid-loops",
+            "Findings": "1 time-travel causal loop",
+            "Allowed loops": 0,
+            "Lowest repair price": 2.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "07_synthetic_cycle_100",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "none",
+            "Allowed loops": 1,
+            "Lowest repair price": 0.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "08_grandfather_logical_future",
+            "Loop policy": "forbid-loops",
+            "Findings": "1 grandfather paradox",
+            "Allowed loops": 0,
+            "Lowest repair price": 3.0,
+            "Proven": true
+        },
+        {
+            "Timeline": "08_grandfather_logical_future",
+            "Loop policy": "allow-consistent-loops",
+            "Findings": "1 grandfather paradox",
+            "Allowed loops": 0,
+            "Lowest repair price": 3.0,
+            "Proven": true
+        }
+    ]
+}

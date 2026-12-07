@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/aurelakajtazi/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/actions/workflows/tests.yml/badge.svg)](https://github.com/aurelakajtazi/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/actions/workflows/tests.yml)
 [![viewer](https://img.shields.io/badge/open-interactive%20viewer-6a4ce2)](https://aurelakajtazi.github.io/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/viewer/)
+[![kaggle](https://img.shields.io/badge/run%20on-Kaggle-20beff)](https://www.kaggle.com/code/aurelakajtazi/notebookb3bcdfcbd6)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 Design and Analysis of Algorithms course project.
@@ -115,7 +116,7 @@ price cut D ~> E 7      # a change without a price is not allowed
 
 **Online:** open the [viewer](https://aurelakajtazi.github.io/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/viewer/).
 
-**Kaggle:** open the notebook in [`notebook/`](notebook), attach the dataset, then **Save Version → Save & Run All**
+**Kaggle:** open the [Kaggle notebook](https://www.kaggle.com/code/aurelakajtazi/notebookb3bcdfcbd6) (latest full run: Version 15; a copy is in [`notebook/`](notebook)), attach the dataset, then **Save Version → Save & Run All**
 (about 40 minutes). The last cell checks that every checkpoint was written by the same run and saves `environment.json`.
 
 **Locally:**
