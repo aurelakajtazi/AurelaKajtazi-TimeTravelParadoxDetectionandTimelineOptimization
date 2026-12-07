@@ -52,7 +52,12 @@ def analyse(data, mode="forbid-loops", alternatives=1, time_limit=60.0, verbose=
             if out.get("note"):
                 print("\n" + out["note"])
             for r in out["repairs"]:
-                tag = "proven lowest price" if r["proven"] else "best found so far"
+                if not r["proven"]:
+                    tag = "best found so far"
+                elif r["rank"] == 1:
+                    tag = "proven lowest price"
+                else:
+                    tag = "proven: no cheaper alternative was skipped"
                 print(f"\nRepair #{r['rank']}: price {r['cost']:g} ({tag})")
                 for ch in r["changes"]:
                     print("   ", _describe(ch))

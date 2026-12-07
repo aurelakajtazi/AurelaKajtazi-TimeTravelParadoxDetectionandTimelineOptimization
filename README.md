@@ -1,108 +1,212 @@
 # Time-Travel Paradox Detection and Minimum-Cost Timeline Repair
 
-A Design and Analysis of Algorithms project. A timeline of historical events is a directed graph, and time
-travels may add dependencies that point back in time. The project:
+[![tests](https://github.com/aurelakajtazi/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/actions/workflows/tests.yml/badge.svg)](https://github.com/aurelakajtazi/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/actions/workflows/tests.yml)
+[![viewer](https://img.shields.io/badge/open-interactive%20viewer-6a4ce2)](https://aurelakajtazi.github.io/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/viewer/)
+![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-1. **detects paradoxes**: causal loops, chronology violations and logical contradictions, together with the
-   events involved and the **responsible dependency**;
-2. **repairs the timeline at minimum cost** (remove events, disable dependencies, delay, modify, block a time travel);
-3. **proves how good the repair is**: every result comes with an upper bound (UB, a repair we found), a lower
-   bound (LB, nothing can be cheaper) and a **certified gap** = (UB − LB) / UB;
-4. lists the **k cheapest alternative timelines** and supports **branching** (a time travel creates a new timeline);
-5. scales detection to **1,000,000 events** in linear time.
+Design and Analysis of Algorithms course project.
 
-> **How optimal is our solution, whatever its complexity?** The repair problem is NP-hard. Even so, every
-> instance up to 200 events is **proven optimal** (gap 0%). On the hardest instances the true optimum is
-> guaranteed to lie between LB and UB, at most the reported gap away from our solution.
+A timeline is a set of events connected by causes, and time travel can add causes that point back in time.
+This project finds every paradox in such a timeline, explains why it happens, and repairs the timeline
+at the **lowest possible price**. It also **proves** how close each repair is to the best one.
 
-## Main results (Kaggle run)
+**Try it in the browser, no installation:**
+[Timeline Paradox Viewer](https://aurelakajtazi.github.io/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/viewer/).
+Explore the scenarios, see the optimality certificate of every benchmark instance, or type your own timeline
+and get a proven cheapest repair.
 
-| Question | Result |
+---
+
+## The answer to "how optimal is the solution?"
+
+Minimum-cost repair is NP-hard, so no method is fast on every input. Instead of hoping a repair is good,
+every result carries a certificate:
+
+- **UB**: the price of a repair we actually found and checked;
+- **LB**: a proven lower bound, so no repair can cost less;
+- **gap** = (UB − LB) / UB: the true optimum is always between LB and UB.
+
+| Instances | Result |
 |---|---|
-| Are paradoxes detected correctly? | 1,000 timelines with planted paradoxes: precision = recall = F1 = 1.0 for loops, chronology and logical paradoxes. 100% correct consistent/inconsistent verdicts. No false alarms on valid time travels |
-| Exact repair, cycle model | 24/24 benchmark instances (25–200 events) proven optimal. Equal to brute force on hundreds of random instances |
-| Exact repair, strict model | 12/12 instances (25–500 events) proven optimal. Equal to exhaustive search on 2 × 400 random instances |
-| Hardest instances (90 s) | hard_n300_d3_s1: gap 0–1.3% (proven optimal in some runs). hard_n500_d3_s1: UB 399, LB 355, **gap 11.0%** |
-| Alternative timelines | 5 cheapest per instance (input `MAX_ALTERNATIVE_TIMELINES`), all proven. Only a handful of candidates examined out of 10^27–10^101 possible timelines ([table](results/k_best_alternatives.csv)) |
-| Several time travels + branching | 3 simultaneous time travels, best repair cost 7 (proven), 2 branch timelines, no loop in main + branches |
-| Scalability | Detection on 1,000,000 events / 2.9 million dependencies in about 1.2 s. Measured growth exponent ≈ 1.0 (linear) |
-| Reproducibility | Full notebook "Save & Run All" in 39 min. All 15 checkpoints produced by the same run |
+| 24 benchmark instances, 25–200 events | **24 / 24 proven optimal** (gap 0%) |
+| hard_n300_d3_s1, 300 events, 900 dependencies | **proven optimal**: UB = LB = 235 |
+| hard_n500_d3_s1, 500 events, 1,500 dependencies | UB 396, LB 358, **gap 9.6%** after about 90 s |
+| strict model (all six operations), 12 instances up to 500 events | **12 / 12 proven optimal** |
 
-All numbers come from the files in [`results/`](results) and [`checkpoints/`](checkpoints).
-Runs with a time limit can differ slightly (see [limitations](docs/limitations.md)).
+So on the hardest instance our repair costs at most 9.6% more than the best possible repair, and that is a proof,
+not an estimate. We do not claim that this one is optimal.
 
-![Detection scales linearly](results/detection_scalability.png)
 ![UB and LB over time on the hardest instances](results/ilp_v3_bounds_over_time.png)
+
+## What the project does
+
+1. **Detects six kinds of paradox**, with the events involved and the dependency responsible:
+   grandfather paradox, rule conflict, time-travel causal loop, ordinary causal loop,
+   chronology violation, double presence (one person in two places in the same year).
+2. **Repairs all of them together** at minimum price, with a choice of loop policy
+   (`forbid` every loop, or `allow-consistent` loops closed by time travel).
+3. **Lists the k cheapest alternative repairs**, each one proven, in cost order. A cut time travel can
+   continue as a **branch timeline**.
+4. **Scales detection to 1,000,000 events** in linear time.
+5. **Checks every exact claim with an independent method** (brute force, a second implementation in JavaScript).
+
+## Results from the Kaggle run
+
+Every number below comes from the files in [`results/`](results) and [`checkpoints/`](checkpoints).
+
+| Assignment question | Measured result |
+|---|---|
+| Are paradoxes detected correctly? | 1,000 timelines with planted paradoxes: precision = recall = F1 = 1.000 for loops (1,541), chronology violations (998) and logical contradictions (981). 0 false alarms on valid time travels ([table](results/detection_accuracy.csv)) |
+| Which dependency is responsible? | Proven to exist in every loop (section 2 of the [model](docs/model.md)). Matched the planted dependency in all 1,541 loops |
+| Minimum-cost repair | Proven optimal on 24 / 24 + 12 / 12 benchmark instances. Equal to brute force on all small random instances ([verification](results/independent_optimality_verification.csv)) |
+| How far from the optimum? | Largest certified gap: 9.6% on the 500-event instance. 0% everywhere else ([certificates](results/ilp_v3_hardest.csv)) |
+| Alternative timelines (maximum as input) | 5 cheapest repairs per instance, all proven. hard_n25_d3_s1: prices 49, 50, 50, 50, 51 ([table](results/k_best_alternatives.csv)) |
+| Search effort | 7–15 candidate repairs examined per instance, while the number of possible repairs ranges from about 10^27 (25 events) to 10^397 (500 events). Dominance rules fix about a third of the decisions before the search |
+| Several time travels and branching | 3 time travels at once: best repair price 7 (proven), 2 branch timelines, no loop in the main timeline or the branches |
+| Scalability | Detection on 1,000,010 events and 2,921,163 dependencies in **1.366 s**. Measured time exponent 0.99 (1.0 = linear) |
+| Greedy versus exact | On our counter-example greedy pays 4 and the optimum is 3: greedy overpays by 33% ([experiment](results/greedy_nonoptimal_experiment.json)) |
+
+![Detection time grows linearly up to one million events](results/detection_scalability.png)
+
+## Why repair everything together
+
+Fixing paradoxes one at a time and adding up the prices is never cheaper, and it is often much more expensive,
+because one change can remove several paradoxes. In [`09_all_kinds_at_once.timeline`](data/scenarios/09_all_kinds_at_once.timeline)
+the cheapest fix of each paradox on its own costs 4 + 3 + 1 + 4 + 3 = **15**. The joint repair costs **8** and is
+proven cheapest, because dropping event `E` removes the time-travel loop, the grandfather paradox and the
+double presence at the same time.
 
 ## Methods
 
 | Part | Algorithm | Guarantee |
 |---|---|---|
-| Causal loops | iterative Tarjan SCC (no recursion limit) | exact, O(n + m) |
-| Chronology / logical checks | one pass over dependencies / rules | exact, O(m), O(r(n + m)) |
-| Responsible dependency | largest backward-in-time dependency inside each loop (every loop has one) | exact |
-| Minimum-cost repair | **ILP v3**: lazy cycle constraints, SCC decomposition, LP cutting planes with exact separation, dominance reductions, integer bounds, LP-guided rounding and local search | proven optimum, or certified UB / LB / gap |
-| Strict model | ILP with all operations (remove, erase, disable, delay, modify, block), earliest-years theorem | proven optimum, verified by exhaustive search |
-| Alternative timelines | ILP with no-good constraints (k cheapest minimal repairs) | proven, in cost order |
-| Baselines | Greedy, Branch and Bound, exhaustive search | used for comparison and verification |
+| Causal loops | iterative Tarjan SCC on CSR arrays (no recursion limit) | exact, O(n + m) |
+| Chronology, rules, double presence | one pass over links, rules and people | exact, linear |
+| Responsible dependency | the link in each loop that goes furthest back in time (every loop has one) | exact, with proof |
+| Minimum-cost repair | **ILP v3**: lazy cycle constraints, SCC decomposition, LP cutting planes with exact separation, dominance reductions, integer bounds, LP-guided rounding, local search | proven optimum, or certified UB / LB / gap |
+| Repair of all six kinds | one hitting-set ILP over all findings | proven optimum, verified by brute force |
+| Strict model | ILP with remove, erase, disable, delay, modify and block, plus the earliest-years theorem | proven optimum, verified by exhaustive search |
+| Alternative timelines | ILP with no-good constraints | the k cheapest minimal repairs, proven, in cost order |
+| Browser viewer | exact branch and bound in JavaScript | tested against the Python engine |
 
-Full model, proofs and bounds: [docs/model.md](docs/model.md).
+- Full model, proofs and bounds: [docs/model.md](docs/model.md)
+- Why each choice was made and what else we considered: [docs/design_choices.md](docs/design_choices.md)
+- What the project does **not** claim: [docs/limitations.md](docs/limitations.md)
 
-## Repository structure
+## Writing a timeline
 
-```
-src/timeline_repair/   Python package (same code as the notebook)
-  alternatives.py      paradox report, k best alternatives, branching
-  detection.py         linear-time detection for very large timelines
-  ilp_v3.py            main repair solver with certified bounds (v1, v2 kept for comparison)
-  strict_model.py      strict model + shared validator;  strict_ilp.py: its exact ILP
-  generators.py        seeded instance generators;  exhaustive.py: brute-force references
-  cli.py               command line tool
-tests/                 pytest tests (exactness vs brute force, detection, alternatives)
-data/scenarios/        the 8 JSON test scenarios (dataset)
-notebook/              the Kaggle notebook
-results/, checkpoints/ outputs of the Kaggle run (tables, figures, checkpoints)
-docs/                  model and bounds, limitations
+Timelines can be JSON (the dataset format) or a short text notation:
+
+```text
+@1900 A  | Prizren   | Ancestor          # year, id, place, people
+@1930 B  | Prizren   | Parent
+@2020 D  | Prishtina | Traveler
+@1950 E  | Peja      | Traveler, Parent
+
+A => B          # A causes B
+D ~> E          # time travel from D back to E
+E !! A          # E rules out A
+
+price drop E 4          # what a repair may change, and its price
+price cut D ~> E 7      # a change without a price is not allowed
 ```
 
 ## How to run
 
-**Kaggle (as reported):** open the notebook, attach the dataset, then **Save Version → Save & Run All** (about 40 min).
+**Online:** open the [viewer](https://aurelakajtazi.github.io/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/viewer/).
+
+**Kaggle:** open the notebook in [`notebook/`](notebook), attach the dataset, then **Save Version → Save & Run All**
+(about 40 minutes). The last cell checks that every checkpoint was written by the same run and saves `environment.json`.
 
 **Locally:**
 
 ```bash
 pip install -r requirements.txt
 pip install -e .
-pytest                                    # about 20 s
-python -m timeline_repair.cli data/scenarios/04_two_paradoxes.json
+pytest -q                                  # 29 tests, about 20 s
+timeline-repair data/scenarios/09_all_kinds_at_once.timeline --top 3
 ```
 
-Example output:
+Output (shortened):
 
+```text
+Timeline: 09_all_kinds_at_once   loop policy: forbid-loops   consistent: False
+  1. TIME-TRAVEL CAUSAL LOOP: events C, D, E
+     responsible dependency: D -> E
+  2. ORDINARY CAUSAL LOOP: events X, Y
+     responsible dependency: Y -> X
+  3. CHRONOLOGY VIOLATION: events H, G
+     the effect (1950) happens before its cause (1990)
+  4. GRANDFATHER PARADOX: events E, A
+     E rules out A, yet A is among the causes of E
+  5. DOUBLE PRESENCE: events E, G
+     Parent would be in Peja and in Gjakova in 1950
+
+Repair #1: price 8 (proven lowest price)
+    cut link H -> G
+    cut link X -> Y
+    drop event E
+
+Repair #2: price 9 (proven: no cheaper alternative was skipped)
+    cut link H -> G
+    cut link Y -> X
+    drop event E
 ```
-PARADOX 1 (causal loop): events A, B, C   responsible dependency: C -> A (time_travel_causal, 1920 -> 1900)
-PARADOX 2 (causal loop): events D, E, F   responsible dependency: F -> D (time_travel_causal, 1970 -> 1950)
-Minimum-cost repair: cost 4, lower bound 4, gap 0.00%, proven optimal: True
-```
+
+Other options: `--loops allow-consistent`, `--time-limit SECONDS`, `--save-report report.json`,
+and `--tour` for a summary of every bundled scenario.
 
 From Python:
 
 ```python
-import json
-from timeline_repair import paradox_report, ilp_cycle_repair_v3, k_best_alternative_timelines
+from timeline_repair.notation import load_timeline
+from timeline_repair.paradox_types import classify_paradoxes, repair_all
 
-data = json.load(open("data/scenarios/04_two_paradoxes.json"))
-print(paradox_report(data)["causal_paradoxes"])
-result = ilp_cycle_repair_v3(data, time_limit=60)        # UB, LB, gap_percent, changes, ...
-alternatives = k_best_alternative_timelines(data, k=5)
+data = load_timeline("data/scenarios/09_all_kinds_at_once.timeline")
+report = classify_paradoxes(data, mode="forbid-loops")
+best = repair_all(data, mode="forbid-loops", k=3)["repairs"]
+```
+
+## How the results are verified
+
+| Claim | Independent check |
+|---|---|
+| ILP repair is optimal | exhaustive search on small instances |
+| joint repair of all six kinds is optimal | brute force on 200 random timelines, under both loop policies |
+| the k alternatives are the true k cheapest | brute-force list of minimal repairs on 200 small instances |
+| strict ILP is optimal | exhaustive search over the same decisions |
+| browser engine is correct | same paradox counts and same best price as Python on every scenario and 150 random timelines |
+
+The tests run on every push ([GitHub Actions](https://github.com/aurelakajtazi/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/actions/workflows/tests.yml)).
+
+## Repository structure
+
+```text
+src/timeline_repair/     Python package (the same code as the notebook)
+  detection.py           linear-time detection for very large timelines
+  paradox_types.py       six paradox kinds and their joint exact repair
+  notation.py            the .timeline text format
+  ilp_v1.py, ilp_v2.py   earlier solvers, kept for comparison
+  ilp_v3.py              main solver with certified bounds
+  strict_model.py        strict model and validator;  strict_ilp.py: its exact ILP
+  alternatives.py        paradox report, k cheapest alternatives, branching
+  generators.py          seeded instance generators;  exhaustive.py: brute-force references
+  viewer_build.py        builds the viewer data from the solvers and results/
+  cli.py                 command-line tool
+tests/                   29 pytest tests
+data/scenarios/          test scenarios (JSON and .timeline)
+notebook/                the Kaggle notebook
+results/, checkpoints/   outputs of the Kaggle run
+docs/                    model, design choices, limitations
+docs/viewer/             the interactive viewer (GitHub Pages)
 ```
 
 ## Limitations
 
-See [docs/limitations.md](docs/limitations.md). In short: the densest 500-event instance is not proven optimal
-within 90 s (gap ≈ 11%), the data is synthetic, and memory is measured for Python only.
+In short: the densest 500-event instance is within 9.6% of optimal but not proven optimal within 90 s;
+runs with a time limit can differ slightly between machines; the data is synthetic; memory is measured
+for Python only. Details: [docs/limitations.md](docs/limitations.md).
 
 ## Author
 
-Aurela, Design and Analysis of Algorithms course project.
+Aurela Kajtazi, Design and Analysis of Algorithms course project. MIT licence.
