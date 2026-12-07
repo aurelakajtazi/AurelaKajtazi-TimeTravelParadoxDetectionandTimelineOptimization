@@ -1,8 +1,9 @@
 # Limitations (stated honestly)
 
 1. **Not every instance is proven optimal.** On the densest 500-event benchmark (hard_n500_d3_s1) the
-   certified gap after 90 s is about 11%. The 300-event instance is proven optimal in some runs and has
-   a gap of at most about 1.3% in others. Every instance up to 200 events is proven optimal.
+   best certified bounds after about 90 s are UB 396 and LB 358, a gap of 9.6%. In the latest run the
+   300-event instance was proven optimal (UB = LB = 235); in earlier runs its gap was at most about 1.3%.
+   Every instance up to 200 events is proven optimal.
 2. **Results with a time limit vary between runs.** HiGHS stops at a different point depending on machine
    speed and load, so UB, LB and gap can differ slightly between runs. The bounds are always valid.
 3. **Memory** is measured with `tracemalloc`. It counts Python memory only, not the memory that the HiGHS
