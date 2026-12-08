@@ -1,0 +1,20 @@
+it 1 t=31.2s cycles=609 master_obj=302 status=Optimal LB=302 UB=440 gap=31.36% feas=False
+it 2 t=51.5s cycles=1008 master_obj=351 status=Optimal LB=351 UB=440 gap=20.23% feas=False
+it 3 t=85.4s cycles=1359 master_obj=370 status=Time limit reached LB=355 UB=430 gap=17.44% feas=False
+it 4 t=120.7s cycles=1697 master_obj=377 status=Time limit reached LB=355 UB=430 gap=17.44% feas=False
+it 5 t=155.5s cycles=2004 master_obj=382 status=Time limit reached LB=355 UB=430 gap=17.44% feas=False
+it 6 t=189.1s cycles=2298 master_obj=384 status=Time limit reached LB=355 UB=429 gap=17.25% feas=False
+it 7 t=221.7s cycles=2586 master_obj=387 status=Time limit reached LB=355 UB=416 gap=14.66% feas=False
+it 8 t=253.5s cycles=2779 master_obj=390 status=Time limit reached LB=356 UB=411 gap=13.38% feas=False
+it 9 t=286.0s cycles=3047 master_obj=394 status=Time limit reached LB=356 UB=406 gap=12.32% feas=False
+it 10 t=316.8s cycles=3218 master_obj=396 status=Time limit reached LB=356 UB=399 gap=10.78% feas=False
+it 11 t=348.1s cycles=3233 master_obj=393 status=Time limit reached LB=357 UB=399 gap=10.53% feas=False
+it 12 t=378.7s cycles=3338 master_obj=394 status=Time limit reached LB=357 UB=394 gap=9.39% feas=False
+it 13 t=408.9s cycles=3344 master_obj=392 status=Time limit reached LB=357 UB=392 gap=8.93% feas=True
+it 14 t=439.0s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True
+it 15 t=469.1s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True
+it 16 t=499.3s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True
+it 17 t=529.4s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True
+it 18 t=559.6s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True
+it 19 t=589.7s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True
+it 20 t=600.0s cycles=3344 master_obj=391 status=Time limit reached LB=357 UB=391 gap=8.70% feas=True

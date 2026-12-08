@@ -4,6 +4,9 @@
    best certified bounds after about 90 s are UB 401 and LB 359, a gap of 10.5% (Kaggle Version 15). In the same run
    the 300-event instance was proven optimal (UB = LB = 235); in other runs its gap was at most about 1.3%.
    Every instance up to 200 events is proven optimal.
+   A supplementary experiment with longer runs (cycle-pool ILP in HiGHS, branch-and-cut in SCIP) narrows this
+   instance to UB 390, LB 386, gap 1.03% ([experiments/n500_extended](../experiments/n500_extended/README.md)).
+   Its exact optimum is still not proven.
 2. **Results with a time limit vary between runs.** HiGHS stops at a different point depending on machine
    speed and load, so UB, LB and gap can differ slightly between runs. The bounds are always valid.
 3. **Memory** is measured with `tracemalloc`. It counts Python memory only, not the memory that the HiGHS

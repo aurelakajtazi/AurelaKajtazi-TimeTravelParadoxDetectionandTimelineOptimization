@@ -1,0 +1,13 @@
+it 1 t=32.2s cycles=613 master_obj=308 status=Optimal LB=308 UB=440 gap=30.00% feas=False
+it 2 t=49.2s cycles=992 master_obj=348 status=Optimal LB=348 UB=440 gap=20.91% feas=False
+it 3 t=84.3s cycles=1344 master_obj=371 status=Time limit reached LB=356 UB=433 gap=17.78% feas=False
+it 4 t=120.2s cycles=1679 master_obj=374 status=Time limit reached LB=357 UB=429 gap=16.78% feas=False
+it 5 t=152.5s cycles=2051 master_obj=380 status=Time limit reached LB=357 UB=405 gap=11.85% feas=False
+it 6 t=186.7s cycles=2255 master_obj=385 status=Time limit reached LB=357 UB=405 gap=11.85% feas=False
+it 7 t=218.7s cycles=2525 master_obj=390 status=Time limit reached LB=357 UB=405 gap=11.85% feas=False
+it 8 t=249.7s cycles=2727 master_obj=387 status=Time limit reached LB=357 UB=396 gap=9.85% feas=False
+it 9 t=280.2s cycles=2792 master_obj=393 status=Time limit reached LB=358 UB=394 gap=9.14% feas=False
+it 10 t=310.3s cycles=2793 master_obj=394 status=Time limit reached LB=358 UB=394 gap=9.14% feas=True
+it 11 t=340.5s cycles=2793 master_obj=394 status=Time limit reached LB=358 UB=394 gap=9.14% feas=True
+it 12 t=370.8s cycles=2793 master_obj=394 status=Time limit reached LB=358 UB=394 gap=9.14% feas=True
+it 13 t=401.0s cycles=2793 master_obj=394 status=Time limit reached LB=358 UB=394 gap=9.14% feas=True

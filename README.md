@@ -32,6 +32,7 @@ every result carries a certificate:
 | 24 benchmark instances, 25–200 events | **24 / 24 proven optimal** (gap 0%) |
 | hard_n300_d3_s1, 300 events, 900 dependencies | **proven optimal**: UB = LB = 235 |
 | hard_n500_d3_s1, 500 events, 1,500 dependencies | UB 401, LB 359, **gap 10.5%** after about 90 s |
+| hard_n500_d3_s1, supplementary experiment ([details](experiments/n500_extended/README.md)) | UB 390, LB 386, **gap 1.03%** (longer runs, HiGHS + SCIP) |
 | strict model (all six operations), 12 instances up to 500 events | **12 / 12 proven optimal** |
 
 So on the hardest instance our repair costs at most 10.5% more than the best possible repair, and that is a proof,
@@ -60,7 +61,7 @@ Every number below comes from the files in [`results/`](results) and [`checkpoin
 | Are paradoxes detected correctly? | 1,000 timelines with planted paradoxes: precision = recall = F1 = 1.000 for loops (1,541), chronology violations (998) and logical contradictions (981). 0 false alarms on valid time travels ([table](results/detection_accuracy.csv)) |
 | Which dependency is responsible? | Proven to exist in every loop (section 2 of the [model](docs/model.md)). Matched the planted dependency in all 1,541 loops |
 | Minimum-cost repair | Proven optimal on 24 / 24 + 12 / 12 benchmark instances. Equal to brute force on all small random instances ([verification](results/independent_optimality_verification.csv)) |
-| How far from the optimum? | Largest certified gap: 10.5% on the 500-event instance. 0% everywhere else ([certificates](results/ilp_v3_hardest.csv)) |
+| How far from the optimum? | Largest certified gap: 10.5% on the 500-event instance (1.03% in the [supplementary experiment](experiments/n500_extended/README.md)). 0% everywhere else ([certificates](results/ilp_v3_hardest.csv)) |
 | Alternative timelines (maximum as input) | 5 cheapest repairs per instance, all proven. hard_n25_d3_s1: prices 49, 50, 50, 50, 51 ([table](results/k_best_alternatives.csv)) |
 | Search effort | 6–12 candidate repairs examined per instance, while the number of possible repairs ranges from about 10^27 (25 events) to 10^397 (500 events). Dominance rules fix about a third of the decisions before the search |
 | Several time travels and branching | 3 time travels at once: best repair price 7 (proven), 2 branch timelines, no loop in the main timeline or the branches |
