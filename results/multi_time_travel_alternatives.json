@@ -223,7 +223,7 @@
     "candidate_timelines_examined": 5,
     "search_space_log10": 6.020599913279624,
     "pruned_percent": 99.9995231628418,
-    "time_s": 0.01887027099974148
+    "time_s": 0.015772158999880048
   },
   "branches": [
     {

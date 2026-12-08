@@ -1,4 +1,4 @@
 Instance,Events,Dependencies,UB,LB,Certified Gap (%),Optimality Proven,Time (s)
-hard_n300_d3_s1,300,900,237.0,234.0,1.27,False,90.6
-hard_n500_d2_s1,500,1000,118.0,118.0,0.0,True,9.8
-hard_n500_d3_s1,500,1500,413.0,358.0,13.32,False,92.6
+hard_n300_d3_s1,300,900,236.0,235.0,0.42,False,90.5
+hard_n500_d2_s1,500,1000,118.0,118.0,0.0,True,8.7
+hard_n500_d3_s1,500,1500,413.0,359.0,13.08,False,92.1

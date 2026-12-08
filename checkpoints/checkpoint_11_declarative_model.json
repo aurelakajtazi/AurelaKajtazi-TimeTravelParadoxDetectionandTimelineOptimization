@@ -2,7 +2,7 @@
     "project": "Time Travel Paradox Detection and Timeline Optimization",
     "checkpoint": 11,
     "stage": "Declarative model + shared validator",
-    "created_at": "2026-12-06T18:59:19.096456+00:00",
+    "created_at": "2026-12-07T02:36:05.516298+00:00",
     "strict_scenarios_agree": 7,
     "counterexample": {
         "old_bruteforce": 13.0,

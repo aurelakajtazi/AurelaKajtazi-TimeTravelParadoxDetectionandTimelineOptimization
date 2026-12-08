@@ -7,7 +7,7 @@
         "expanded_states": 1,
         "pruned_states": 7,
         "candidates_explored": 8,
-        "execution_time": 0.0012771890000067287
+        "execution_time": 0.0009258909999800835
     },
     {
         "scenario": "invalid_chronology",
@@ -17,7 +17,7 @@
         "expanded_states": 1,
         "pruned_states": 3,
         "candidates_explored": 4,
-        "execution_time": 0.0007761200000118151
+        "execution_time": 0.0006177100000002156
     },
     {
         "scenario": "grandfather_logical_paradox",
@@ -27,6 +27,6 @@
         "expanded_states": 1,
         "pruned_states": 2,
         "candidates_explored": 3,
-        "execution_time": 0.0020020300000282987
+        "execution_time": 0.0010464000000069973
     }
 ]

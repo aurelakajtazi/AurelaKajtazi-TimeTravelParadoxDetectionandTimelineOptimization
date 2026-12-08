@@ -4704,7 +4704,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 25,
    "ub": 21.0,
    "lb": 21.0,
-   "seconds": 0.05,
+   "seconds": 0.04,
    "gap": 0.0
   },
   {
@@ -4713,7 +4713,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 25,
    "ub": 7.0,
    "lb": 7.0,
-   "seconds": 0.03,
+   "seconds": 0.02,
    "gap": 0.0
   },
   {
@@ -4731,7 +4731,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 25,
    "ub": 49.0,
    "lb": 49.0,
-   "seconds": 0.06,
+   "seconds": 0.05,
    "gap": 0.0
   },
   {
@@ -4749,7 +4749,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 25,
    "ub": 36.0,
    "lb": 36.0,
-   "seconds": 0.06,
+   "seconds": 0.05,
    "gap": 0.0
   },
   {
@@ -4758,7 +4758,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 50,
    "ub": 29.0,
    "lb": 29.0,
-   "seconds": 0.08,
+   "seconds": 0.07,
    "gap": 0.0
   },
   {
@@ -4767,7 +4767,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 50,
    "ub": 30.0,
    "lb": 30.0,
-   "seconds": 0.07,
+   "seconds": 0.06,
    "gap": 0.0
   },
   {
@@ -4776,7 +4776,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 50,
    "ub": 20.0,
    "lb": 20.0,
-   "seconds": 0.07,
+   "seconds": 0.06,
    "gap": 0.0
   },
   {
@@ -4785,7 +4785,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 50,
    "ub": 64.0,
    "lb": 64.0,
-   "seconds": 0.12,
+   "seconds": 0.11,
    "gap": 0.0
   },
   {
@@ -4794,7 +4794,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 50,
    "ub": 55.0,
    "lb": 55.0,
-   "seconds": 0.12,
+   "seconds": 0.11,
    "gap": 0.0
   },
   {
@@ -4812,7 +4812,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 21.0,
    "lb": 21.0,
-   "seconds": 0.13,
+   "seconds": 0.12,
    "gap": 0.0
   },
   {
@@ -4821,7 +4821,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 32.0,
    "lb": 32.0,
-   "seconds": 0.16,
+   "seconds": 0.14,
    "gap": 0.0
   },
   {
@@ -4830,7 +4830,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 50.0,
    "lb": 50.0,
-   "seconds": 0.19,
+   "seconds": 0.16,
    "gap": 0.0
   },
   {
@@ -4839,7 +4839,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 99.0,
    "lb": 99.0,
-   "seconds": 0.67,
+   "seconds": 0.63,
    "gap": 0.0
   },
   {
@@ -4848,7 +4848,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 121.0,
    "lb": 121.0,
-   "seconds": 0.59,
+   "seconds": 0.56,
    "gap": 0.0
   },
   {
@@ -4857,7 +4857,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 113.0,
    "lb": 113.0,
-   "seconds": 0.62,
+   "seconds": 0.57,
    "gap": 0.0
   },
   {
@@ -4866,7 +4866,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 66.0,
    "lb": 66.0,
-   "seconds": 0.65,
+   "seconds": 0.59,
    "gap": 0.0
   },
   {
@@ -4875,7 +4875,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 60.0,
    "lb": 60.0,
-   "seconds": 0.57,
+   "seconds": 0.53,
    "gap": 0.0
   },
   {
@@ -4884,7 +4884,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 48.0,
    "lb": 48.0,
-   "seconds": 0.61,
+   "seconds": 0.58,
    "gap": 0.0
   },
   {
@@ -4893,7 +4893,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 182.0,
    "lb": 182.0,
-   "seconds": 18.1,
+   "seconds": 22.59,
    "gap": 0.0
   },
   {
@@ -4902,7 +4902,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 149.0,
    "lb": 149.0,
-   "seconds": 7.55,
+   "seconds": 7.31,
    "gap": 0.0
   },
   {
@@ -4911,7 +4911,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 184.0,
    "lb": 184.0,
-   "seconds": 7.52,
+   "seconds": 6.7,
    "gap": 0.0
   },
   {
@@ -4920,7 +4920,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 300,
    "ub": 235.0,
    "lb": 235.0,
-   "seconds": 90.3,
+   "seconds": 75.5,
    "gap": 0.0
   },
   {
@@ -4929,17 +4929,17 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 500,
    "ub": 118.0,
    "lb": 118.0,
-   "seconds": 9.8,
+   "seconds": 8.7,
    "gap": 0.0
   },
   {
    "instance": "hard_n500_d3_s1",
    "model": "cycle repair",
    "events": 500,
-   "ub": 396.0,
-   "lb": 358.0,
-   "seconds": 90.8,
-   "gap": 9.6
+   "ub": 401.0,
+   "lb": 359.0,
+   "seconds": 90.7,
+   "gap": 10.47
   },
   {
    "instance": "strict_n25_d2_s1",
@@ -4947,7 +4947,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 25,
    "ub": 49.0,
    "lb": 49.0,
-   "seconds": 0.05,
+   "seconds": 0.04,
    "gap": 0.0
   },
   {
@@ -4956,7 +4956,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 25,
    "ub": 80.0,
    "lb": 80.0,
-   "seconds": 0.04,
+   "seconds": 0.03,
    "gap": 0.0
   },
   {
@@ -4974,7 +4974,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 50,
    "ub": 123.0,
    "lb": 123.0,
-   "seconds": 0.2,
+   "seconds": 0.19,
    "gap": 0.0
   },
   {
@@ -4983,7 +4983,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 229.0,
    "lb": 229.0,
-   "seconds": 0.2,
+   "seconds": 0.18,
    "gap": 0.0
   },
   {
@@ -4992,7 +4992,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 100,
    "ub": 290.0,
    "lb": 290.0,
-   "seconds": 0.26,
+   "seconds": 0.23,
    "gap": 0.0
   },
   {
@@ -5001,7 +5001,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 418.0,
    "lb": 418.0,
-   "seconds": 0.57,
+   "seconds": 0.5,
    "gap": 0.0
   },
   {
@@ -5010,7 +5010,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 200,
    "ub": 590.0,
    "lb": 590.0,
-   "seconds": 7.52,
+   "seconds": 7.08,
    "gap": 0.0
   },
   {
@@ -5019,7 +5019,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 300,
    "ub": 638.0,
    "lb": 638.0,
-   "seconds": 0.96,
+   "seconds": 0.89,
    "gap": 0.0
   },
   {
@@ -5028,7 +5028,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 300,
    "ub": 829.0,
    "lb": 829.0,
-   "seconds": 19.5,
+   "seconds": 15.27,
    "gap": 0.0
   },
   {
@@ -5037,7 +5037,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 500,
    "ub": 1016.0,
    "lb": 1016.0,
-   "seconds": 1.92,
+   "seconds": 1.68,
    "gap": 0.0
   },
   {
@@ -5046,7 +5046,7 @@ window.TIMELINE_VIEWER_DATA = {
    "events": 500,
    "ub": 1285.0,
    "lb": 1285.0,
-   "seconds": 40.71,
+   "seconds": 38.5,
    "gap": 0.0
   }
  ]

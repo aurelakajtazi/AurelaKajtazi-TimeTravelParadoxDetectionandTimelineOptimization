@@ -2,7 +2,7 @@
     "project": "Time Travel Paradox Detection and Timeline Optimization",
     "checkpoint": 15,
     "stage": "Linear-time paradox detection on very large timelines, complexity table",
-    "created_at": "2026-12-06T19:07:15.489155+00:00",
+    "created_at": "2026-12-07T02:43:16.748901+00:00",
     "correctness": "300 random graphs equal to networkx; every size equal to SciPy SCC; all planted paradoxes found",
     "scalability": [
         {
@@ -32,11 +32,11 @@
             "Chronology found": 10,
             "Same SCCs as SciPy": "True",
             "Acyclic (Kahn)": false,
-            "Full detection (s)": 0.014,
-            "Tarjan SCC (s)": 0.016,
+            "Full detection (s)": 0.012,
+            "Tarjan SCC (s)": 0.01,
             "Kahn (s)": 0.001,
             "Chronology (s)": 0.0001,
-            "networkx SCC (s)": 0.024,
+            "networkx SCC (s)": 0.012,
             "Peak memory detection (MiB)": 3.3
         },
         {
@@ -49,11 +49,11 @@
             "Chronology found": 10,
             "Same SCCs as SciPy": "True",
             "Acyclic (Kahn)": false,
-            "Full detection (s)": 0.212,
-            "Tarjan SCC (s)": 0.211,
-            "Kahn (s)": 0.023,
-            "Chronology (s)": 0.0012,
-            "networkx SCC (s)": 0.242,
+            "Full detection (s)": 0.147,
+            "Tarjan SCC (s)": 0.138,
+            "Kahn (s)": 0.014,
+            "Chronology (s)": 0.0008,
+            "networkx SCC (s)": 0.167,
             "Peak memory detection (MiB)": 33.8
         },
         {
@@ -66,10 +66,10 @@
             "Chronology found": 10,
             "Same SCCs as SciPy": "True",
             "Acyclic (Kahn)": false,
-            "Full detection (s)": 1.366,
-            "Tarjan SCC (s)": 1.284,
-            "Kahn (s)": 0.166,
-            "Chronology (s)": 0.0232,
+            "Full detection (s)": 1.225,
+            "Tarjan SCC (s)": 1.166,
+            "Kahn (s)": 0.137,
+            "Chronology (s)": 0.0114,
             "networkx SCC (s)": null,
             "Peak memory detection (MiB)": 340.4
         }
@@ -79,14 +79,14 @@
             "Task": "Causal loops (iterative Tarjan SCC)",
             "Time": "O(n + m)",
             "Memory": "O(n)",
-            "Measured exponent b": 0.95,
+            "Measured exponent b": 1.03,
             "Exact?": "yes"
         },
         {
             "Task": "Is the timeline loop-free? (Kahn)",
             "Time": "O(n + m)",
             "Memory": "O(n)",
-            "Measured exponent b": 0.86,
+            "Measured exponent b": 0.99,
             "Exact?": "yes"
         },
         {
@@ -107,7 +107,7 @@
             "Task": "Full detection (all of the above)",
             "Time": "O(n + m log m)",
             "Memory": "O(n + m)",
-            "Measured exponent b": 0.99,
+            "Measured exponent b": 1.0,
             "Exact?": "yes"
         },
         {

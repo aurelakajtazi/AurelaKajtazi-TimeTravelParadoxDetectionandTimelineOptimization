@@ -31,10 +31,10 @@ every result carries a certificate:
 |---|---|
 | 24 benchmark instances, 25–200 events | **24 / 24 proven optimal** (gap 0%) |
 | hard_n300_d3_s1, 300 events, 900 dependencies | **proven optimal**: UB = LB = 235 |
-| hard_n500_d3_s1, 500 events, 1,500 dependencies | UB 396, LB 358, **gap 9.6%** after about 90 s |
+| hard_n500_d3_s1, 500 events, 1,500 dependencies | UB 401, LB 359, **gap 10.5%** after about 90 s |
 | strict model (all six operations), 12 instances up to 500 events | **12 / 12 proven optimal** |
 
-So on the hardest instance our repair costs at most 9.6% more than the best possible repair, and that is a proof,
+So on the hardest instance our repair costs at most 10.5% more than the best possible repair, and that is a proof,
 not an estimate. We do not claim that this one is optimal.
 
 ![UB and LB over time on the hardest instances](results/ilp_v3_bounds_over_time.png)
@@ -60,11 +60,11 @@ Every number below comes from the files in [`results/`](results) and [`checkpoin
 | Are paradoxes detected correctly? | 1,000 timelines with planted paradoxes: precision = recall = F1 = 1.000 for loops (1,541), chronology violations (998) and logical contradictions (981). 0 false alarms on valid time travels ([table](results/detection_accuracy.csv)) |
 | Which dependency is responsible? | Proven to exist in every loop (section 2 of the [model](docs/model.md)). Matched the planted dependency in all 1,541 loops |
 | Minimum-cost repair | Proven optimal on 24 / 24 + 12 / 12 benchmark instances. Equal to brute force on all small random instances ([verification](results/independent_optimality_verification.csv)) |
-| How far from the optimum? | Largest certified gap: 9.6% on the 500-event instance. 0% everywhere else ([certificates](results/ilp_v3_hardest.csv)) |
+| How far from the optimum? | Largest certified gap: 10.5% on the 500-event instance. 0% everywhere else ([certificates](results/ilp_v3_hardest.csv)) |
 | Alternative timelines (maximum as input) | 5 cheapest repairs per instance, all proven. hard_n25_d3_s1: prices 49, 50, 50, 50, 51 ([table](results/k_best_alternatives.csv)) |
-| Search effort | 7–15 candidate repairs examined per instance, while the number of possible repairs ranges from about 10^27 (25 events) to 10^397 (500 events). Dominance rules fix about a third of the decisions before the search |
+| Search effort | 6–12 candidate repairs examined per instance, while the number of possible repairs ranges from about 10^27 (25 events) to 10^397 (500 events). Dominance rules fix about a third of the decisions before the search |
 | Several time travels and branching | 3 time travels at once: best repair price 7 (proven), 2 branch timelines, no loop in the main timeline or the branches |
-| Scalability | Detection on 1,000,010 events and 2,921,163 dependencies in **1.366 s**. Measured time exponent 0.99 (1.0 = linear) |
+| Scalability | Detection on 1,000,010 events and 2,921,163 dependencies in **1.225 s**. Measured time exponent 1.0 (1.0 = linear) |
 | Greedy versus exact | On our counter-example greedy pays 4 and the optimum is 3: greedy overpays by 33% ([experiment](results/greedy_nonoptimal_experiment.json)) |
 
 ![Detection time grows linearly up to one million events](results/detection_scalability.png)
@@ -117,7 +117,7 @@ price cut D ~> E 7      # a change without a price is not allowed
 **Online:** open the [viewer](https://aurelakajtazi.github.io/AurelaKajtazi-TimeTravelParadoxDetectionandTimelineOptimization/viewer/).
 
 **Kaggle:** open the [Kaggle notebook](https://www.kaggle.com/code/aurelakajtazi/notebookb3bcdfcbd6) (latest full run: Version 15; a copy is in [`notebook/`](notebook)), attach the dataset, then **Save Version → Save & Run All**
-(about 40 minutes). The last cell checks that every checkpoint was written by the same run and saves `environment.json`.
+(about 35 minutes; Version 15 took 34). The last cell checks that every checkpoint was written by the same run and saves `environment.json`.
 
 **Locally:**
 
@@ -204,7 +204,7 @@ docs/viewer/             the interactive viewer (GitHub Pages)
 
 ## Limitations
 
-In short: the densest 500-event instance is within 9.6% of optimal but not proven optimal within 90 s;
+In short: the densest 500-event instance is within 10.5% of optimal but not proven optimal within 90 s;
 runs with a time limit can differ slightly between machines; the data is synthetic; memory is measured
 for Python only. Details: [docs/limitations.md](docs/limitations.md).
 

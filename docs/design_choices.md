@@ -64,7 +64,7 @@ Each kind has a precise definition (`src/timeline_repair/paradox_types.py`) and 
 **Why.** We only need to know *which events are inside a loop*, and SCCs answer that in O(n + m).
 The notebook shows a chain longer than the current recursion limit: the recursive version fails and
 the iterative version does not. Measured on Kaggle: **1,000,010 events and 2,921,163 dependencies in
-1.366 s**, with a time exponent of **0.99** from 1,000 to 1,000,010 events (`results/detection_scalability.csv`,
+1.225 s**, with a time exponent of **1.0** from 1,000 to 1,000,010 events (`results/detection_scalability.csv`,
 `results/complexity_table.csv`). An exponent of 1.0 means linear time.
 
 ### 2.2 Naming the responsible dependency with a proof, not a heuristic
@@ -127,7 +127,7 @@ no repair is cheaper) and gap = (UB − LB) / UB.
 **Why.** It turns "we think this is good" into a guarantee: the true optimum is always in [LB, UB].
 When the time limit stops the search, we still know the worst case. Results: **24 of 24** benchmark
 instances (25 to 200 events) and the 300-event instance are proven optimal (gap 0%). The 500-event
-instance ends with UB 396, LB 358, gap **9.6%**, so our repair is at most 9.6% more expensive than the
+instance ends with UB 401, LB 359, gap **10.5%**, so our repair is at most 10.5% more expensive than the
 best possible one. We do not claim it is optimal.
 
 ### 3.4 Why three versions of the solver (v1, v2, v3)
@@ -140,7 +140,7 @@ Each version fixes a measured weakness of the previous one. Nothing was added "j
 | v2 | weak lower bound on large instances | LP cutting planes with exact separation (shortest paths on a split graph), dominance reductions, integer rounding of the LB |
 | v3 | upper bound stuck on the 500-event instance (v2: UB 413) | LP-guided rounding after every LP round, time-capped integer rounds that grow by 1.5×, 1-swap local search |
 
-On the 500-event instance v3 lowered the UB from 413 to 396 (`results/ilp_v3_hardest.csv`). The final
+On the 500-event instance v3 lowered the UB from 413 to 401 (`results/ilp_v3_hardest.csv`). The final
 certificate combines the best bounds of v2 and v3, because both are valid.
 
 ### 3.5 Dominance reductions
@@ -158,7 +158,7 @@ instances, which shrinks the search.
 **Choice.** With integer prices, LB is rounded up (⌈LP⌉) and the solver is told to look only for
 solutions with cost ≤ UB − 1.
 
-**Why.** A repair costing 357.2 does not exist when all prices are integers, so 358 is also a valid bound.
+**Why.** A repair costing 358.2 does not exist when all prices are integers, so 359 is also a valid bound.
 This costs nothing and can close the last unit of the gap.
 
 ### 3.7 Solver: SciPy `milp` (HiGHS)
@@ -219,7 +219,7 @@ instances and is proven optimal on all 12 benchmark instances up to 500 events
 is therefore the next-cheapest **minimal** repair, so the list comes out in cost order and every item is
 proven. Random restarts can return the same repair twice or skip a cheaper one. Verified against brute
 force on 200 tiny instances. Example: on hard_n25_d3_s1 the five best repairs cost 49, 50, 50, 50, 51,
-and the solver examined 8 candidates out of about 10^27 (`results/k_best_alternatives.csv`).
+and the solver examined 9 candidates out of about 10^27 (`results/k_best_alternatives.csv`).
 
 ### 5.2 Branching as a representation of a cut time travel
 
@@ -289,7 +289,7 @@ at the green test badge on GitHub.
 
 ## 8. What we chose not to claim
 
-- We do not claim the 500-event repair is optimal. We claim it is within 9.6% of optimal, and we prove it.
+- We do not claim the 500-event repair is optimal. We claim it is within 10.5% of optimal, and we prove it.
 - Results with a time limit can differ slightly between runs (machine speed). The bounds are always valid.
 - The data is synthetic. F1 = 1.0 means the detector finds the modelled kinds, not every possible paradox.
 

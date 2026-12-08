@@ -2,7 +2,7 @@
     "project": "Time Travel Paradox Detection and Timeline Optimization",
     "checkpoint": 14,
     "stage": "Paradox report, k best alternative timelines (exact), branching",
-    "created_at": "2026-12-06T19:05:38.889359+00:00",
+    "created_at": "2026-12-07T02:41:51.975933+00:00",
     "exactness_check": "200 tiny instances: 5 best alternatives equal to exhaustive search",
     "max_alternative_timelines": 5,
     "paradox_report": [
@@ -80,7 +80,7 @@
             "Costs (best first)": "49, 50, 50, 50, 51",
             "All proven": true,
             "All consistent": true,
-            "Candidates examined": 8,
+            "Candidates examined": 9,
             "Search space": "10^27",
             "Time (s)": 0.1
         },
@@ -92,7 +92,7 @@
             "Costs (best first)": "64, 64, 65, 65, 65",
             "All proven": true,
             "All consistent": true,
-            "Candidates examined": 11,
+            "Candidates examined": 9,
             "Search space": "10^49",
             "Time (s)": 0.1
         },
@@ -104,9 +104,9 @@
             "Costs (best first)": "99, 99, 100, 100, 100",
             "All proven": true,
             "All consistent": true,
-            "Candidates examined": 15,
+            "Candidates examined": 12,
             "Search space": "10^101",
-            "Time (s)": 0.8
+            "Time (s)": 0.5
         }
     ]
 }

@@ -1,8 +1,8 @@
 # Limitations (stated honestly)
 
 1. **Not every instance is proven optimal.** On the densest 500-event benchmark (hard_n500_d3_s1) the
-   best certified bounds after about 90 s are UB 396 and LB 358, a gap of 9.6%. In the latest run the
-   300-event instance was proven optimal (UB = LB = 235); in earlier runs its gap was at most about 1.3%.
+   best certified bounds after about 90 s are UB 401 and LB 359, a gap of 10.5% (Kaggle Version 15). In the same run
+   the 300-event instance was proven optimal (UB = LB = 235); in other runs its gap was at most about 1.3%.
    Every instance up to 200 events is proven optimal.
 2. **Results with a time limit vary between runs.** HiGHS stops at a different point depending on machine
    speed and load, so UB, LB and gap can differ slightly between runs. The bounds are always valid.

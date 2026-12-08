@@ -1,6 +1,6 @@
 {
-    "run_started_utc": "2026-12-06T18:28:03.185701+00:00",
-    "total_minutes": 39.2,
+    "run_started_utc": "2026-12-07T02:09:18.742875+00:00",
+    "total_minutes": 34.0,
     "random_seed": 42,
     "python": "3.13.18",
     "packages": {
@@ -99,6 +99,12 @@
             "Checkpoint": 16,
             "File": "checkpoint_16_final_evaluation.json",
             "Stage": "Final evaluation: detection accuracy and the complete results table",
+            "Produced by this run": true
+        },
+        {
+            "Checkpoint": 17,
+            "File": "checkpoint_17_paradox_types.json",
+            "Stage": "Kinds of paradox, loop policy, double presence, timeline notation, uni",
             "Produced by this run": true
         }
     ]

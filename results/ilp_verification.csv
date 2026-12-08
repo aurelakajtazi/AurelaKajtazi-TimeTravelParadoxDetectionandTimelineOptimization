@@ -1,7 +1,7 @@
 Scenario,UB,LB,Certified Gap (%),Optimality Proven,Earlier Reference,Iterations,Cycle Constraints,Time (s),Peak Memory (KiB)
-simple_paradox,3.0,3.0,0.0,True,3.0,1,1,0.0655,49.9
-two_paradoxes,4.0,4.0,0.0,True,4.0,1,2,0.0111,17.1
-greedy_nonoptimal,3.0,3.0,0.0,True,3.0,1,2,0.0087,17.7
-benchmark_25_events,15.0,15.0,0.0,True,15.0,1,10,0.0121,39.3
-dataset_07_cycle_100,2.0,2.0,0.0,True,,1,1,0.0337,315.1
-dataset_06_dag_50,0.0,0.0,0.0,True,0.0,1,0,0.011,115.1
+simple_paradox,3.0,3.0,0.0,True,3.0,1,1,0.0396,49.7
+two_paradoxes,4.0,4.0,0.0,True,4.0,1,2,0.0049,17.2
+greedy_nonoptimal,3.0,3.0,0.0,True,3.0,1,2,0.0061,17.7
+benchmark_25_events,15.0,15.0,0.0,True,15.0,1,10,0.0133,39.0
+dataset_07_cycle_100,2.0,2.0,0.0,True,,1,1,0.0279,315.1
+dataset_06_dag_50,0.0,0.0,0.0,True,0.0,1,0,0.01,115.3

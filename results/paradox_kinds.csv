@@ -1,0 +1,17 @@
+Timeline,Loop policy,Findings,Allowed loops,Lowest repair price,Proven
+01_valid_chain,forbid-loops,none,0,0.0,True
+01_valid_chain,allow-consistent-loops,none,0,0.0,True
+02_valid_time_travel,forbid-loops,none,0,0.0,True
+02_valid_time_travel,allow-consistent-loops,none,0,0.0,True
+03_simple_paradox,forbid-loops,1 time-travel causal loop,0,3.0,True
+03_simple_paradox,allow-consistent-loops,none,1,0.0,True
+04_two_paradoxes,forbid-loops,2 time-travel causal loop,0,4.0,True
+04_two_paradoxes,allow-consistent-loops,none,2,0.0,True
+05_invalid_chronology,forbid-loops,1 chronology violation,0,2.0,True
+05_invalid_chronology,allow-consistent-loops,1 chronology violation,0,2.0,True
+06_synthetic_dag_50,forbid-loops,none,0,0.0,True
+06_synthetic_dag_50,allow-consistent-loops,none,0,0.0,True
+07_synthetic_cycle_100,forbid-loops,1 time-travel causal loop,0,2.0,True
+07_synthetic_cycle_100,allow-consistent-loops,none,1,0.0,True
+08_grandfather_logical_future,forbid-loops,1 grandfather paradox,0,3.0,True
+08_grandfather_logical_future,allow-consistent-loops,1 grandfather paradox,0,3.0,True

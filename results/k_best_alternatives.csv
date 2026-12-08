@@ -1,4 +1,4 @@
 Instance,Events,Paradox loops,Alternatives found,Costs (best first),All proven,All consistent,Candidates examined,Search space,Time (s)
-hard_n25_d3_s1,25,1,5,"49, 50, 50, 50, 51",True,True,8,10^27,0.1
-hard_n50_d3_s1,50,1,5,"64, 64, 65, 65, 65",True,True,11,10^49,0.1
-hard_n100_d3_s1,100,1,5,"99, 99, 100, 100, 100",True,True,15,10^101,0.8
+hard_n25_d3_s1,25,1,5,"49, 50, 50, 50, 51",True,True,9,10^27,0.1
+hard_n50_d3_s1,50,1,5,"64, 64, 65, 65, 65",True,True,9,10^49,0.1
+hard_n100_d3_s1,100,1,5,"99, 99, 100, 100, 100",True,True,12,10^101,0.5
